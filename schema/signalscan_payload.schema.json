@@ -1,0 +1,1228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://integrisiq.com/schemas/signalscan-payload-1.0.json",
+  "title": "IntegrisIQ SignalScan Render Payload",
+  "description": "Strict projection of the Foundation Pack consumed by the deterministic template renderer (Decision Brief, Main Decision Report, Technical Appendix). Emitted by Foundation prompt v11.2.5 PHASE 11.5. Plain text with [E01-S###] anchors; the pipeline converts anchors to styled spans. Canonical index codes: SMI CPI NHI PFC CMR LC T&A IC DVI.",
+  "$defs": {
+    "indexCode": {
+      "enum": [
+        "SMI",
+        "CPI",
+        "NHI",
+        "PFC",
+        "CMR",
+        "LC",
+        "T&A",
+        "IC",
+        "DVI"
+      ]
+    },
+    "indexName": {
+      "enum": [
+        "Structural Mood Index",
+        "Conveying Practices Index",
+        "Network Health Index",
+        "Political Friction Cost",
+        "Change Readiness Index",
+        "Leadership Cohesion",
+        "Trust & Accountability",
+        "Innovation Capacity",
+        "Decision Velocity Index"
+      ]
+    },
+    "conf": {
+      "enum": [
+        "H",
+        "M",
+        "L",
+        "M-L",
+        "L-M"
+      ]
+    },
+    "gateId": {
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ]
+    },
+    "txt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job",
+    "entity",
+    "verdict",
+    "recency",
+    "page_one",
+    "decision_domains",
+    "human_layer",
+    "entity_profile",
+    "scorecard",
+    "scorecard_calibration_note",
+    "index_implications",
+    "key_combinations",
+    "strengths",
+    "red_flags_section",
+    "gates",
+    "failure_chain",
+    "failure_pathways",
+    "culture",
+    "engagement",
+    "tier_b",
+    "appendix"
+  ],
+  "properties": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "prompt_version",
+        "payload_schema",
+        "report_date",
+        "lens_label",
+        "relationship_type",
+        "weights_provenance"
+      ],
+      "properties": {
+        "job_id": {
+          "$ref": "#/$defs/txt",
+          "description": "Verification only — never rendered."
+        },
+        "prompt_version": {
+          "const": "v11.2.5"
+        },
+        "payload_schema": {
+          "const": "signalscan-payload-1.0"
+        },
+        "report_date": {
+          "$ref": "#/$defs/txt",
+          "description": "Human-readable, e.g. 'June 9, 2026'."
+        },
+        "lens_label": {
+          "enum": [
+            "Investment Lens (Private Equity / Corporate Development)",
+            "Supplier Lens",
+            "Ecosystems Lens"
+          ]
+        },
+        "relationship_type": {
+          "enum": [
+            "Private Equity/Corporate Development",
+            "Supplier",
+            "Enterprise Ecosystems"
+          ]
+        },
+        "weights_provenance": {
+          "enum": [
+            "DEFAULT EQUAL",
+            "INTAKE"
+          ]
+        },
+        "paper": {
+          "enum": [
+            "letter",
+            "a4",
+            "auto"
+          ],
+          "description": "Optional render paper size. auto = derive from entity.hq_country (non-US/CA/MX -> A4). Default letter. CLI arg and IIQ_PAPER env override."
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_name",
+        "input_name",
+        "descriptor"
+      ],
+      "properties": {
+        "canonical_name": {
+          "$ref": "#/$defs/txt"
+        },
+        "input_name": {
+          "$ref": "#/$defs/txt"
+        },
+        "descriptor": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "One-line sub-head: what it is · context · geography."
+        },
+        "hq_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendation",
+        "qualifier",
+        "composite_execution_risk",
+        "collaboration_jv_risk",
+        "overall_confidence",
+        "identity_confidence"
+      ],
+      "properties": {
+        "recommendation": {
+          "enum": [
+            "Proceed",
+            "Conditional Proceed",
+            "Park"
+          ]
+        },
+        "qualifier": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "One-line scope note for the verdict stamp."
+        },
+        "composite_execution_risk": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Weighted mean of nine index risks, 1dp. Pipeline re-verifies under equal weights when weights_provenance=DEFAULT EQUAL."
+        },
+        "collaboration_jv_risk": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "overall_confidence": {
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "identity_confidence": {
+          "enum": [
+            "High",
+            "Medium",
+            "Low"
+          ]
+        }
+      }
+    },
+    "recency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "newest_source_date",
+        "sources_60d",
+        "sources_180d",
+        "total_sources",
+        "authoritative_count",
+        "recency_gap"
+      ],
+      "properties": {
+        "newest_source_date": {
+          "$ref": "#/$defs/txt"
+        },
+        "sources_60d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources_180d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_sources": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authoritative_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recency_gap": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null when quota met; else the declared gap statement."
+        }
+      }
+    },
+    "page_one": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thesis_line",
+        "why_can_work",
+        "what_breaks",
+        "must_prove",
+        "operating_agenda",
+        "most_material_risks",
+        "supporting_upside",
+        "top_3_failure_modes",
+        "critical_gates",
+        "confidence_recency_note"
+      ],
+      "properties": {
+        "thesis_line": {
+          "type": "string",
+          "maxLength": 700,
+          "description": "Decision Brief intro paragraph; anchors allowed."
+        },
+        "why_can_work": {
+          "type": "string",
+          "maxLength": 700
+        },
+        "what_breaks": {
+          "type": "string",
+          "maxLength": 700
+        },
+        "must_prove": {
+          "type": "string",
+          "maxLength": 700
+        },
+        "operating_agenda": {
+          "type": "string",
+          "maxLength": 700
+        },
+        "most_material_risks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/indexCode"
+          }
+        },
+        "supporting_upside": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "e.g. 'SMI · IC (unproven)'."
+        },
+        "top_3_failure_modes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "critical_gates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/gateId"
+          }
+        },
+        "confidence_recency_note": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "decision_domains": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Exactly the three canonical domains, in order D1, D2, D3.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "synthesis",
+          "indices",
+          "unmanaged_risk",
+          "gates",
+          "evidence_gap"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "D1",
+              "D2",
+              "D3"
+            ]
+          },
+          "title": {
+            "enum": [
+              "Regulatory / Governance / Accountability",
+              "Delivery / Transition / Go-Live Execution",
+              "Customer / Partner / Commercial Resilience"
+            ]
+          },
+          "synthesis": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "indices": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/indexCode"
+            }
+          },
+          "unmanaged_risk": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "gates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/$defs/gateId"
+            }
+          },
+          "evidence_gap": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "human_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plain_english",
+        "discussion_brief"
+      ],
+      "properties": {
+        "plain_english": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "happening",
+            "why_matters",
+            "downside_bullets"
+          ],
+          "properties": {
+            "happening": {
+              "type": "string",
+              "maxLength": 1400
+            },
+            "why_matters": {
+              "type": "string",
+              "maxLength": 1100
+            },
+            "downside_bullets": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "maxLength": 180
+              }
+            }
+          }
+        },
+        "discussion_brief": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tone_guidance",
+            "topics"
+          ],
+          "properties": {
+            "tone_guidance": {
+              "type": "string",
+              "maxLength": 350
+            },
+            "topics": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "understand",
+                  "observed",
+                  "questions",
+                  "strong_advances",
+                  "weak_reduces"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "understand": {
+                    "type": "string",
+                    "maxLength": 350
+                  },
+                  "observed": {
+                    "type": "string",
+                    "maxLength": 350
+                  },
+                  "questions": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    }
+                  },
+                  "strong_advances": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "$ref": "#/$defs/gateId"
+                    }
+                  },
+                  "weak_reduces": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "items": {
+                      "$ref": "#/$defs/gateId"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "entity_profile": {
+      "type": "string",
+      "minLength": 300,
+      "maxLength": 1700,
+      "description": "140–220 words, commercial terms first."
+    },
+    "scorecard": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "ALL NINE, canonical order. Feeds Main Report scorecard AND Appendix full scorecard.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name",
+          "risk",
+          "confidence",
+          "why_now",
+          "gate_implication",
+          "business_consequence",
+          "anchors"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/indexCode"
+          },
+          "name": {
+            "$ref": "#/$defs/indexName"
+          },
+          "risk": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "confidence": {
+            "$ref": "#/$defs/conf"
+          },
+          "why_now": {
+            "type": "string",
+            "maxLength": 220
+          },
+          "gate_implication": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "business_consequence": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "anchors": {
+            "type": "string",
+            "maxLength": 90,
+            "description": "e.g. 'S002 S004' — appendix Top Anchors column."
+          }
+        }
+      }
+    },
+    "scorecard_calibration_note": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "index_implications": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "heading",
+          "body"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Index code(s), e.g. 'DVI' or 'CPI · PFC · LC · T&A'."
+          },
+          "heading": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 600
+          }
+        }
+      }
+    },
+    "key_combinations": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "strengths": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "description": "Ranked strengths from the pack's Top 5; first three feed the Decision Brief.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "anchor_label",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "anchor_label": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "e.g. 'SMI — STRUCTURAL MOOD' or 'TIME-BOUND RISK SHAPE'."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 350
+          }
+        }
+      }
+    },
+    "red_flags_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_leakage_summary",
+        "leverage_points",
+        "buckets",
+        "red_flags"
+      ],
+      "properties": {
+        "value_leakage_summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "leverage_points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "buckets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pre_commit",
+            "contractual",
+            "go_live",
+            "value_expansion"
+          ],
+          "properties": {
+            "pre_commit": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "contractual": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "go_live": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "value_expansion": {
+              "type": "string",
+              "maxLength": 280
+            }
+          }
+        },
+        "red_flags": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "flag",
+              "why",
+              "mitigations"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string",
+                "maxLength": 90
+              },
+              "why": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "mitigations": {
+                "type": "string",
+                "maxLength": 250
+              }
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Exactly G1–G6 in order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement",
+          "why_matters",
+          "protects",
+          "domain",
+          "backfill_available",
+          "backfill_required"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/gateId"
+          },
+          "requirement": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "why_matters": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "protects": {
+            "type": "string",
+            "maxLength": 140,
+            "description": "Short form for the Decision Brief table."
+          },
+          "domain": {
+            "enum": [
+              "D1",
+              "D2",
+              "D3"
+            ]
+          },
+          "backfill_available": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "backfill_required": {
+            "type": "string",
+            "maxLength": 250
+          }
+        }
+      }
+    },
+    "failure_chain": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "description": "Ordered chain labels, e.g. GOVERNANCE UNCLEAR → … → VALUATION COMPRESSES."
+    },
+    "failure_pathways": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "trigger",
+          "gates"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "FP1",
+              "FP2",
+              "FP3",
+              "FP4",
+              "FP5"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "trigger": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "gates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/$defs/gateId"
+            }
+          }
+        }
+      }
+    },
+    "culture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intro",
+        "dimensions",
+        "closing"
+      ],
+      "properties": {
+        "intro": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "body"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 70
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "closing": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    },
+    "engagement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section_title",
+        "options",
+        "final_close"
+      ],
+      "properties": {
+        "section_title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "body"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 90
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          }
+        },
+        "final_close": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plain_english",
+            "increases",
+            "reduces",
+            "first_agenda"
+          ],
+          "properties": {
+            "plain_english": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "increases": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "reduces": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "first_agenda": {
+              "type": "string",
+              "maxLength": 400
+            }
+          }
+        }
+      }
+    },
+    "tier_b": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "The four canonical buckets in order: pre-commit proof, contractual protection, go-live readiness, value expansion.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "body"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 280
+          }
+        }
+      }
+    },
+    "appendix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage_limitations",
+        "sources",
+        "assumptions",
+        "intake_provenance",
+        "factor_ledger",
+        "matrix",
+        "patterns",
+        "value_leakage"
+      ],
+      "properties": {
+        "coverage_limitations": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "description": "GRACEFUL DEGRADATION: the single declared list of absent categories. Empty array = full coverage."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 18,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "venue",
+              "date",
+              "why",
+              "factors",
+              "reliability"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^E01-S\\d{3}$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "venue": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "date": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "why": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "factors": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "reliability": {
+                "enum": [
+                  "H",
+                  "M",
+                  "M-L",
+                  "L"
+                ]
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "statement",
+              "td",
+              "failure_mode",
+              "factors",
+              "indices"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^A[1-6]$"
+              },
+              "statement": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "Verbatim from ASSUMPTIONS_LOCK_BLOCK."
+              },
+              "td": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "failure_mode": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "factors": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "indices": {
+                "type": "string",
+                "maxLength": 50
+              }
+            }
+          }
+        },
+        "intake_provenance": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Verbatim INTAKE_PROVENANCE_BLOCK rendering."
+        },
+        "factor_ledger": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "description": "Exactly F1–F7 in order. A no-evidence factor carries the standard one-line declaration, never an empty row.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "coverage",
+              "evidence",
+              "counter"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "F1",
+                  "F2",
+                  "F3",
+                  "F4",
+                  "F5",
+                  "F6",
+                  "F7"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "coverage": {
+                "enum": [
+                  "STRONG",
+                  "MODERATE",
+                  "PARTIAL",
+                  "THIN"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "maxLength": 350
+              },
+              "counter": {
+                "type": "string",
+                "maxLength": 250
+              }
+            }
+          }
+        },
+        "matrix": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "factor_label",
+              "cells"
+            ],
+            "properties": {
+              "factor_label": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "cells": {
+                "type": "array",
+                "minItems": 9,
+                "maxItems": 9,
+                "items": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "description": "'' = no claimed linkage; else anchor label like 'A1' or '·'."
+                }
+              }
+            }
+          }
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "basis",
+              "indices"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^P[1-8]$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "basis": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "indices": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          }
+        },
+        "value_leakage": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "vector",
+              "basis",
+              "leverage"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^VL[1-8]$"
+              },
+              "vector": {
+                "type": "string",
+                "maxLength": 70
+              },
+              "basis": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "leverage": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IntegrisIQ SignalScan — Main Decision Report</title>
+<!-- SIGNALSCAN MAIN DECISION REPORT TEMPLATE v1.0 · consumes FOUNDATION_PACK keys.
+     Section order per signalscan_main_report_v11.2.4 prompt. Page 1 implements the
+     PAGE 1 HARD RULE structurally. DEMO CONTENT — ILLUSTRATIVE: Barclaycard sample;
+     numeric scores marked illustrative where the v11.2.1 pack lacked them. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--ink:#13202E;--ink-2:#4A5963;--ink-3:#7C8890;--paper:#FBFBF8;--panel:#F2F5F2;--line:#DCE2DD;
+--brand:#1B5C8C;--brand-deep:#123F61;--brand-tint:#DEE9F3;--pos:#2E7D5B;--mix:#C0871E;--neg:#B23B2A;--unk:#8A949B;
+--serif:'Fraunces',Georgia,serif;--sans:'Schibsted Grotesk',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:#E8EAE7;}
+body{font-family:var(--sans);color:var(--ink);font-size:12px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:8.5in;height:11in;background:var(--paper);margin:24px auto;position:relative;overflow:hidden;
+box-shadow:0 2px 14px rgba(19,32,46,.16);padding:.54in .66in .48in .84in;display:flex;flex-direction:column;}
+.spine{position:absolute;left:0;top:0;bottom:0;width:.22in;background:var(--brand-deep);display:flex;align-items:flex-end;justify-content:center;padding:14px 0;}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:#C3D8EA;white-space:nowrap;}
+.spine i{position:absolute;top:0;left:0;right:0;height:.95in;background:var(--brand);font-style:normal;}
+@media print{html{background:#fff;}.page{margin:0;box-shadow:none;page-break-after:always;}.page:last-child{page-break-after:auto;}@page{size:letter;margin:0;}}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+.masthead .product b{font-family:var(--serif);font-weight:700;font-size:15px;}
+.masthead .product span{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--brand);font-weight:600;}
+.masthead .mode{font-family:var(--mono);font-size:7.8px;letter-spacing:.13em;color:var(--ink-3);text-align:right;}
+.page+.page .masthead{border-bottom-width:1px;border-color:var(--line);}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:7px;display:flex;justify-content:center;font-family:var(--mono);font-size:7.8px;letter-spacing:.07em;color:var(--ink-3);}
+.foot b{color:var(--ink-2);font-weight:500;}.foot .sep{margin:0 9px;color:var(--line);}
+.eyebrow{font-family:var(--mono);font-size:8.2px;letter-spacing:.22em;font-weight:600;color:var(--brand);text-transform:uppercase;margin-bottom:4px;}
+.h-entity{font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.04;letter-spacing:-.015em;}
+.h-sub{font-size:11.5px;color:var(--ink-2);margin-top:4px;font-weight:500;}
+.h-section{font-family:var(--serif);font-weight:600;font-size:18px;}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;}
+.legend{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--ink-3);text-align:right;}
+.h-block{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.s{font-family:var(--mono);font-size:7.3px;color:var(--brand-deep);background:var(--brand-tint);padding:0 4px;border-radius:2px;white-space:nowrap;}
+p.body{font-size:10px;line-height:1.5;color:var(--ink);}
+.decision{background:var(--ink);color:#F4F6F3;margin-top:12px;padding:14px 18px 12px;display:flex;gap:22px;}
+.stamp{flex:0 0 2.15in;border:1.5px solid rgba(244,246,243,.85);padding:10px 12px 9px;align-self:flex-start;}
+.stamp .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.22em;color:#A6C2DA;margin-bottom:4px;}
+.stamp .verdict{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.08;}
+.stamp .scope{font-size:8.6px;color:#C7D2DC;margin-top:4px;line-height:1.35;}
+.gauges{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:center;}
+.scale-row{display:flex;align-items:center;gap:11px;}
+.scale-name{flex:0 0 2in;font-size:8.6px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#E7EDE8;white-space:nowrap;}
+.scale-name small{font-family:var(--mono);font-size:7px;color:#A6C2DA;font-weight:400;}
+.scale{flex:1;position:relative;height:12px;border:1px solid rgba(244,246,243,.45);}
+.scale .ticks{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),rgba(244,246,243,.3) calc(10% - 1px),rgba(244,246,243,.3) 10%);}
+.scale .fill{position:absolute;top:2px;bottom:2px;left:2px;}
+.fill.mix{background:var(--mix);}.fill.neg{background:var(--neg);}.fill.pos{background:var(--pos);}
+.scale-val{flex:0 0 .56in;font-family:var(--mono);font-weight:600;font-size:11.5px;text-align:right;}
+.scale-val small{font-size:7.5px;color:#A6C2DA;font-weight:400;}
+.chip{display:inline-block;font-family:var(--mono);font-size:7.3px;letter-spacing:.11em;padding:2px 7px;border:1px solid rgba(244,246,243,.4);color:#E7EDE8;margin-right:5px;}
+.chip.fill{background:var(--brand);border-color:var(--brand);}
+.blocks{display:flex;flex-wrap:wrap;gap:11px;margin-top:11px;}
+.blocks>div{flex:1 1 46%;border:1px solid var(--line);padding:9px 12px;background:var(--paper);}
+.blocks .h-block{color:var(--brand-deep);margin-bottom:3px;font-size:8.2px;}
+.blocks p{font-size:9.2px;line-height:1.48;color:var(--ink-2);}
+.strip{display:flex;gap:11px;margin-top:11px;}
+.strip>div{flex:1;background:var(--panel);border:1px solid var(--line);padding:8px 11px;}
+.strip .lbl{font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:var(--ink-3);}
+.strip .val{font-size:9.4px;font-weight:700;margin-top:2px;line-height:1.35;}
+.strip .val small{font-weight:400;color:var(--ink-2);font-size:8.6px;}
+.toc{border:1px solid var(--line);padding:11px 14px;margin-top:10px;background:var(--paper);}
+.toc ol{margin-left:16px;}
+.toc li{font-size:9.6px;line-height:1.7;color:var(--ink);}
+.toc li small{font-family:var(--mono);font-size:7.4px;color:var(--ink-3);letter-spacing:.08em;}
+.domains{display:flex;gap:12px;margin-top:9px;}
+.domain{flex:1;border-top:3px solid var(--brand);border-bottom:1px solid var(--line);padding:9px 3px 10px;}
+.domain .dn{font-family:var(--mono);font-size:7.4px;letter-spacing:.14em;color:var(--brand-deep);font-weight:600;}
+.domain h5{font-size:10.6px;font-weight:700;margin:2px 0 4px;line-height:1.3;}
+.domain p{font-size:8.9px;color:var(--ink-2);line-height:1.45;margin-bottom:5px;}
+.domain .meta{font-family:var(--mono);font-size:7.3px;letter-spacing:.06em;color:var(--ink-2);line-height:1.6;}
+.domain .meta b{color:var(--brand-deep);font-weight:600;}
+.pe{border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--panel);padding:10px 14px;margin-top:9px;}
+.pe .h-block{color:var(--brand-deep);margin-bottom:4px;}
+.pe p{font-size:9.6px;line-height:1.52;color:var(--ink);}
+.pe ul{margin:5px 0 0 15px;}
+.pe li{font-size:9.3px;line-height:1.5;color:var(--ink);}
+.topic{border-left:3px solid var(--brand);padding:7px 0 7px 12px;margin-top:10px;}
+.topic h5{font-size:10.4px;font-weight:700;}
+.topic p{font-size:9.2px;color:var(--ink-2);line-height:1.48;margin-top:2px;}
+.topic .qq{margin-top:4px;font-size:9.2px;color:var(--ink);line-height:1.5;}
+.topic .gate{font-family:var(--mono);font-size:7.3px;letter-spacing:.1em;color:var(--brand-deep);margin-top:3px;display:block;}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;}
+table.t th{font-family:var(--mono);font-size:7.4px;letter-spacing:.13em;color:var(--ink-3);font-weight:500;text-align:left;padding:0 8px 5px 0;border-bottom:1.5px solid var(--ink);}
+table.t td{padding:6.5px 8px 6.5px 0;border-bottom:1px solid var(--line);vertical-align:middle;font-size:9px;line-height:1.4;color:var(--ink-2);}
+td.code{font-family:var(--mono);font-weight:600;color:var(--brand-deep);width:.46in;font-size:9.6px;}
+td.iname{font-weight:600;color:var(--ink);width:1.32in;font-size:9.2px;line-height:1.25;}
+td.iscale{width:1.28in;}
+td.iscale .scale{height:10px;border-color:var(--line);}
+td.iscale .ticks{background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%);}
+td.num{font-family:var(--mono);font-weight:600;font-size:11px;width:.36in;text-align:right;color:var(--ink);}
+td.confcell{width:.56in;text-align:center;}
+.conf-tag{font-family:var(--mono);font-size:7.2px;letter-spacing:.07em;padding:2px 5px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;}
+.conf-tag.L{color:var(--ink-3);border-style:dashed;}
+.imp{margin-top:9px;}
+.imp h5{font-size:10.4px;font-weight:700;margin-top:10px;}
+.imp h5 span{font-family:var(--mono);font-size:8px;color:var(--brand-deep);letter-spacing:.1em;}
+.imp p{font-size:9.5px;color:var(--ink-2);line-height:1.5;margin-top:2px;}
+.combo{margin-top:12px;background:var(--brand-tint);border:1px solid #B9D1E5;padding:10px 13px;font-size:9.4px;color:var(--brand-deep);line-height:1.5;}
+.combo b{font-family:var(--mono);font-size:7.6px;letter-spacing:.16em;display:block;margin-bottom:2px;}
+.lev{display:flex;gap:11px;margin-top:9px;}
+.lev>div{flex:1;border:1px solid var(--line);background:var(--panel);padding:8px 11px;}
+.lev .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--brand);}
+.lev p{font-size:8.9px;color:var(--ink-2);line-height:1.42;margin-top:2px;}
+.bucket{display:flex;gap:11px;margin-top:9px;}
+.bucket>div{flex:1;border-top:3px solid var(--brand);padding:7px 2px;}
+.bucket .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.13em;color:var(--brand-deep);font-weight:600;}
+.bucket p{font-size:8.8px;color:var(--ink-2);line-height:1.42;margin-top:3px;}
+.chain{display:flex;align-items:center;gap:8px;margin-top:11px;background:var(--ink);padding:11px 14px;}
+.chain span{font-family:var(--mono);font-size:8.2px;letter-spacing:.08em;color:#F4F6F3;border:1px solid rgba(244,246,243,.45);padding:4px 9px;white-space:nowrap;}
+.chain i{color:#A6C2DA;font-style:normal;font-size:11px;}
+.cult{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.cult>div{flex:1 1 46%;border:1px solid var(--line);padding:10px 13px;}
+.cult .n{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--brand);}
+.cult h5{font-size:10.6px;font-weight:700;margin:2px 0 4px;}
+.cult p{font-size:9.2px;color:var(--ink-2);line-height:1.48;}
+.ladder{margin-top:9px;}
+.rung{display:flex;gap:13px;border-bottom:1px solid var(--line);padding:9px 0;}
+.rung .n{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--brand);flex:0 0 .3in;}
+.rung h5{font-size:10.6px;font-weight:700;}
+.rung p{font-size:9.2px;color:var(--ink-2);line-height:1.48;margin-top:2px;}
+.close{display:flex;border:1.5px solid var(--ink);margin-top:11px;}
+.close .label{flex:0 0 1.95in;background:var(--ink);color:#F4F6F3;padding:12px 14px;}
+.close .label .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.2em;color:#A6C2DA;margin-bottom:4px;}
+.close .label .verdict{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.1;}
+.close .body{flex:1;padding:10px 14px;}
+.close .body p{font-size:9.3px;line-height:1.5;color:var(--ink-2);}
+.close .body b{color:var(--ink);}
+.note{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--panel);padding:9px 13px;font-size:9px;color:var(--ink-2);line-height:1.5;}
+.note b{color:var(--ink);font-family:var(--mono);font-size:7.6px;letter-spacing:.16em;display:block;margin-bottom:2px;}
+.method{margin-top:10px;font-size:8.2px;color:var(--ink-3);line-height:1.5;}
+</style>
+</head>
+<body>
+
+<!-- ════ PAGE 1 · DECISION VIEW (Title Page + Executive Summary open; PAGE 1 HARD RULE) ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">CONFIDENTIAL · TIER A PUBLIC-SIGNAL PROXY</div>
+  </header>
+
+  <div style="margin-top:13px;">
+    <div class="eyebrow">Execution Risk Assessment · Investment Lens (Private Equity / Corporate Development)</div>
+    <h1 class="h-entity">Barclaycard Merchant Services</h1>
+    <div class="h-sub">Canonical: Barclaycard Payments · UK · June 9, 2026 · Weights: DEFAULT EQUAL · Newest source 28 May 2026 (3 ≤60d · 8 ≤180d)</div>
+  </div>
+
+  <div class="decision">
+    <div class="stamp">
+      <div class="lbl">RECOMMENDATION</div>
+      <div class="verdict">Conditional Proceed</div>
+      <div class="scope">Execution-sensitive; gate-heavy. Transition evidence required before commitment.</div>
+    </div>
+    <div class="gauges">
+      <div class="scale-row">
+        <div class="scale-name">Composite Execution Risk <small>ILLUSTRATIVE</small></div>
+        <div class="scale"><div class="ticks"></div><div class="fill mix" style="width:62%;"></div></div>
+        <div class="scale-val">6.2<small>/10</small></div>
+      </div>
+      <div style="margin-top:1px;">
+        <span class="chip fill">CONFIDENCE · MODERATE</span><span class="chip">IDENTITY · HIGH</span><span class="chip">COLLABORATION/JV · N/A (INVESTMENT)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blocks">
+    <div>
+      <div class="h-block">1 · Why this relationship can work</div>
+      <p>A live strategic transformation, not a static asset: the payments business moves toward a standalone operating model under the Barclays–Brookfield partnership while merchants migrate off a retiring legacy gateway <span class="s">E01-S002</span>. Executed well, this creates room for product modernization, sharper commercial focus, and value creation from a cleaner payments-infrastructure platform.</p>
+    </div>
+    <div>
+      <div class="h-block">2 · What could break the case</div>
+      <p>The case breaks if separation governance, regulatory obligations, and merchant transition do not move in lockstep. The forced retirement of ePDQ/Smartpay Checkout by 31 March 2026 creates a real customer-disruption point <span class="s">E01-S004</span>; failed migration accelerates attrition, compresses revenue, and damages the standalone proposition.</p>
+    </div>
+    <div>
+      <div class="h-block">3 · What must be proven before commitment</div>
+      <p>(1) The carve-out operating model is real, governable, and supported by clear decision rights. (2) Gateway retirement and merchant migration execute with controlled service continuity and measurable retention. (3) Regulatory and fee-pressure exposure does not materially erode the forward earnings case.</p>
+    </div>
+    <div>
+      <div class="h-block">4 · Initial operating / governance agenda</div>
+      <p>Board-level transition committee with named executive accountability; weekly migration and churn reporting from day one; cross-functional governance connecting regulatory remediation, technology readiness, and retention; milestone-linked value creation with downside protections and rapid escalation rights.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div><div class="lbl">MOST MATERIAL RISKS</div><div class="val">CMR · DVI · NHI</div></div>
+    <div><div class="lbl">SUPPORTING UPSIDE</div><div class="val">SMI · IC <small>(unproven)</small></div></div>
+    <div><div class="lbl">TOP 3 FAILURE MODES</div><div class="val">Churn · Governance drift · System disruption</div></div>
+    <div><div class="lbl">CRITICAL GATES</div><div class="val">G1 · G2 · G3</div></div>
+  </div>
+
+  <p style="font-size:8.8px;color:var(--ink-2);margin-top:9px;line-height:1.45;"><b>Confidence / recency:</b> Moderate confidence based on recent externally observed transformation and migration signals; important elements remain inferred and require confirmatory diligence. Internal execution evidence is limited. Tier A proxy boundary applies throughout.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 1 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 2 · TOC + DECISION DOMAINS ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head"><h2 class="h-section">Contents</h2></div>
+  <div class="toc">
+    <ol>
+      <li>Executive Summary <small>— PAGE 1</small></li>
+      <li>Decision Domains Synthesis <small>— PAGE 2</small></li>
+      <li>Plain-English Narrative &amp; Discussion Brief <small>— PAGE 3</small></li>
+      <li>IIQ Index Framework (Tier A proxy mode) <small>— PAGE 4</small></li>
+      <li>Entity Profile and Relevance <small>— PAGE 4</small></li>
+      <li>Scorecard and Commentary <small>— PAGES 5–6</small></li>
+      <li>Red Flags, Gating Conditions, and Risk Mitigations <small>— PAGES 7–8</small></li>
+      <li>Culture as Execution Capability &amp; Risks <small>— PAGE 9</small></li>
+      <li>Engagement Options by Relationship Type · Final Decision Close <small>— PAGE 10</small></li>
+      <li>Tier B Validation Plan <small>— PAGE 10</small></li>
+      <li>Appendix — Technical Traceability Pack <small>— SEPARATE ARTIFACT</small></li>
+    </ol>
+  </div>
+
+  <div class="section-head">
+    <h2 class="h-section">Decision Domains Synthesis</h2>
+    <div class="legend">THE THREE DOMAINS STRUCTURING THIS DECISION</div>
+  </div>
+  <div class="domains">
+    <div class="domain">
+      <span class="dn">DOMAIN 1</span>
+      <h5>Regulatory / Governance / Accountability</h5>
+      <p>Is the business genuinely becoming a governable standalone entity with clear accountability — or remaining operationally ambiguous during transition? Externally observed intent is stronger than confirmed internal operating design.</p>
+      <div class="meta"><b>INDICES</b> CMR · SMI · IC<br><b>IF UNMANAGED</b> Investor inherits delayed separation, blurred decision rights, control failures that weaken valuation<br><b>GATES</b> G1 · G6</div>
+    </div>
+    <div class="domain">
+      <span class="dn">DOMAIN 2</span>
+      <h5>Delivery / Transition / Go-Live Execution</h5>
+      <p>Can ePDQ/Smartpay Checkout be retired on deadline without migration slippage, service disruption, or loss of merchant confidence? Plans visibly exist; operational readiness and cutover quality require confirmatory diligence.</p>
+      <div class="meta"><b>INDICES</b> DVI · IC · SMI<br><b>IF UNMANAGED</b> Migration slippage, service disruption, merchant churn, loss of confidence in the plan<br><b>GATES</b> G2 · G4</div>
+    </div>
+    <div class="domain">
+      <span class="dn">DOMAIN 3</span>
+      <h5>Customer / Partner / Commercial Resilience</h5>
+      <p>Will merchants accept replacement products and remain through transition despite fee pressure, disruption risk, and competition? The thesis currently relies materially on inferred retention behavior rather than demonstrated post-migration outcomes.</p>
+      <div class="meta"><b>INDICES</b> NHI · DVI · CMR<br><b>IF UNMANAGED</b> Value leaks through attrition, weaker pricing power, impaired forward revenue quality<br><b>GATES</b> G3 · G5</div>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:11px;">These three domains are the analytical spine of this report. Every scorecard implication, red flag, gate, and engagement option that follows maps back to one of them — the reader never needs to infer cross-index meaning unaided.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 2 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 3 · PLAIN-ENGLISH NARRATIVE + DISCUSSION BRIEF ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Plain-English Narrative</h2>
+    <div class="legend">JARGON-MINIMIZED · RENDERED VERBATIM FROM FOUNDATION PACK</div>
+  </div>
+  <div class="pe">
+    <div class="h-block">What we think is happening</div>
+    <p>Barclaycard's merchant-payments business is being repositioned to stand on its own, with Brookfield as a partner in that move <span class="s">E01-S002</span>. At the same time, the company has told merchants that an older payment gateway will be switched off by the end of March 2026, and that they must move to replacement products <span class="s">E01-S004</span>. These two changes are happening at once: the company is reorganizing itself while also asking its customers to change how they take payments. Externally, the intent looks deliberate and well-sponsored; what cannot be seen from outside is how ready the organization actually is to carry both changes without dropping service quality.</p>
+  </div>
+  <div class="pe">
+    <div class="h-block">Why it matters under this relationship</div>
+    <p>For an investor, the question is whether the business can deliver the value story it is telling. If migration goes smoothly and merchants stay, the standalone platform could be more focused and more valuable. If decisions are slow (Decision Velocity — how quickly decisions get made and acted on) or accountability is blurred during the carve-out, customers leave first and the valuation case compresses before standalone benefits arrive.</p>
+  </div>
+  <div class="pe">
+    <div class="h-block">If we are wrong, the downside looks like</div>
+    <ul>
+      <li>Merchant churn accelerates during forced migration, impairing forward revenue quality. (Inference)</li>
+      <li>Governance ambiguity persists past diligence, slowing remediation and raising cost. (Inference)</li>
+      <li>System disruption around cutover converts service incidents into reputational damage. (Inference)</li>
+    </ul>
+  </div>
+
+  <div class="section-head">
+    <h2 class="h-section">Discussion Brief — CEO / Board (Draft)</h2>
+    <div class="legend">NON-CONFRONTATIONAL · CURIOUS · DRAWN FROM FOUNDATION PACK</div>
+  </div>
+  <p style="font-size:8.9px;color:var(--ink-2);"><b>Tone guidance:</b> lead with understanding of the dual-pressure context; ask to learn, not to audit; anchor every question to something observed externally.</p>
+
+  <div class="topic">
+    <h5>Topic 1 · Ownership of migration outcomes</h5>
+    <p>We are trying to understand who owns merchant conversion end-to-end. Externally we see announced retirement plans and replacement products <span class="s">E01-S004</span>.</p>
+    <p class="qq">Ask: Who is the single accountable owner for migration outcomes? · How do workstreams escalate to that owner? · What does the weekly view look like?</p>
+    <span class="gate">STRONG ANSWER ADVANCES → G1, G2 · WEAK ANSWER REDUCES CONFIDENCE → G1</span>
+  </div>
+  <div class="topic">
+    <h5>Topic 2 · Merchant retention through compulsion</h5>
+    <p>We are trying to understand how retention is tracking against the forced timeline. Externally we see the hard deadline and merchant-impact signals <span class="s">E01-S006</span>.</p>
+    <p class="qq">Ask: What are conversion and churn rates to date? · How are complaints trending? · What support exists for the long tail of small merchants?</p>
+    <span class="gate">STRONG ANSWER ADVANCES → G3 · WEAK ANSWER REDUCES CONFIDENCE → G3, G5</span>
+  </div>
+  <div class="topic">
+    <h5>Topic 3 · Making the standalone model real</h5>
+    <p>We are trying to understand the entity structure and decision rights during the in-between period. Externally we see partnership intent and leadership signals <span class="s">E01-S002</span>.</p>
+    <p class="qq">Ask: What is the legal and operating perimeter today? · Which appointments are made versus planned? · Where do regulatory obligations sit during transition?</p>
+    <span class="gate">STRONG ANSWER ADVANCES → G1, G6 · WEAK ANSWER REDUCES CONFIDENCE → G1</span>
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 3 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 4 · IIQ FRAMEWORK + ENTITY PROFILE ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">IIQ Index Framework (Tier A Proxy Mode)</h2>
+    <div class="legend">NINE CANONICAL INDICES · RISK 0–10 · HIGHER = MORE RISK</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>INDEX</th><th>WHAT IT MEASURES (PLAIN ENGLISH)</th></tr>
+    <tr><td class="code">SMI</td><td class="iname">Structural Mood Index</td><td>Whether the organization's shared posture supports or resists the work it has taken on.</td></tr>
+    <tr><td class="code">CPI</td><td class="iname">Conveying Practices Index</td><td>How reliably commitments and information travel across the organization.</td></tr>
+    <tr><td class="code">NHI</td><td class="iname">Network Health Index</td><td>Strength and resilience of customer, partner, and internal network relationships.</td></tr>
+    <tr><td class="code">PFC</td><td class="iname">Political Friction Cost</td><td>Where internal friction slows action, distorts information, or creates resistance.</td></tr>
+    <tr><td class="code">CMR</td><td class="iname">Change Readiness Index</td><td>Capacity to absorb structural change without losing operating discipline.</td></tr>
+    <tr><td class="code">LC</td><td class="iname">Leadership Cohesion</td><td>Whether leaders hold alignment and accountability under pressure.</td></tr>
+    <tr><td class="code">T&amp;A</td><td class="iname">Trust &amp; Accountability</td><td>Whether ownership of outcomes is carried, surfaced honestly, and remediated quickly.</td></tr>
+    <tr><td class="code">IC</td><td class="iname">Innovation Capacity</td><td>Ability to coordinate and modernize across functions, products, and platforms.</td></tr>
+    <tr><td class="code">DVI</td><td class="iname">Decision Velocity Index</td><td>How quickly decisions get made and acted on at the speed the plan requires.</td></tr>
+  </table>
+  <p style="font-size:8.9px;color:var(--ink-2);margin-top:8px;line-height:1.5;">The framework supports the decision judgment; it does not replace diligence. <b>Tier A boundary:</b> scores are proxies from external signals — announced migration plans, partnership context, observable merchant-impact indicators. They do not confirm internal control quality, board reporting, or program execution discipline.</p>
+
+  <div class="section-head">
+    <h2 class="h-section">Entity Profile and Relevance</h2>
+  </div>
+  <p class="body">Barclaycard Merchant Services (also referenced as Barclaycard Payments) is the merchant-acquiring and payments business associated with Barclays, serving UK and European merchants across card acceptance, gateways, and associated commerce services. Two material events define its current investment relevance: a strategic move toward standalone infrastructure ownership under the Barclays–Brookfield partnership <span class="s">E01-S002</span>, and the announced retirement of the ePDQ/Smartpay Checkout gateway — with associated merchant accounts — by 31 March 2026 <span class="s">E01-S004</span>. For a private-equity or corporate-development buyer, this is a transition-dependent asset: the commercial base, regulatory posture, and platform economics will all be re-set by how the next twelve months of separation and migration are executed. The decision is therefore less about what the business has been and more about whether the organization can carry two structural changes simultaneously without commercial damage.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 4 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 5 · SCORECARD ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Scorecard and Commentary</h2>
+    <div class="legend">ALL NINE INDICES ALWAYS SHOWN · SCORES ILLUSTRATIVE IN THIS DEMO<br>RISK 0–10 · HIGHER = MORE RISK</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>INDEX</th><th>RISK SCALE</th><th style="text-align:right;">RISK</th><th style="text-align:center;">CONF.</th><th>WHY IT MATTERS NOW</th><th>GATE / ACTION IMPLICATION</th></tr>
+    <tr><td class="code">SMI</td><td class="iname">Structural Mood Index</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:60%;"></div></div></td>
+      <td class="num">6</td><td class="confcell"><span class="conf-tag">M</span></td>
+      <td>Standalone strategy creates value only if separation is real and operable.</td><td>Confirm entity structure, leadership, operating model → G1</td></tr>
+    <tr><td class="code">CPI</td><td class="iname">Conveying Practices Index</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:40%;"></div></div></td>
+      <td class="num">4</td><td class="confcell"><span class="conf-tag L">L</span></td>
+      <td>Merchant communication quality governs migration acceptance; external visibility thin.</td><td>Review comms plan and escalation discipline → G2</td></tr>
+    <tr><td class="code">NHI</td><td class="iname">Network Health Index</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill neg" style="width:70%;"></div></div></td>
+      <td class="num">7</td><td class="confcell"><span class="conf-tag">M-L</span></td>
+      <td>Merchant churn and revenue leakage are the immediate commercial threat.</td><td>Test attrition, MID trends, merchant sentiment → G3</td></tr>
+    <tr><td class="code">PFC</td><td class="iname">Political Friction Cost</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:40%;"></div></div></td>
+      <td class="num">4</td><td class="confcell"><span class="conf-tag L">L</span></td>
+      <td>Legacy-vs-standalone boundary can generate friction; no adverse external signal yet.</td><td>Probe in management sessions → G1</td></tr>
+    <tr><td class="code">CMR</td><td class="iname">Change Readiness Index</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:60%;"></div></div></td>
+      <td class="num">6</td><td class="confcell"><span class="conf-tag">M</span></td>
+      <td>Governance and regulatory alignment are central during carve-out and transition.</td><td>Confirm control ownership, governance, readiness → G1, G5</td></tr>
+    <tr><td class="code">LC</td><td class="iname">Leadership Cohesion</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:50%;"></div></div></td>
+      <td class="num">5</td><td class="confcell"><span class="conf-tag L">L</span></td>
+      <td>Appointments signal intent; cohesion under dual pressure unobservable externally.</td><td>Assess in confirmatory diligence → G1</td></tr>
+    <tr><td class="code">T&amp;A</td><td class="iname">Trust &amp; Accountability</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:50%;"></div></div></td>
+      <td class="num">5</td><td class="confcell"><span class="conf-tag L">L</span></td>
+      <td>Honest merchant-impact tracking determines whether issues surface early.</td><td>Review incident and complaint handling → G4</td></tr>
+    <tr><td class="code">IC</td><td class="iname">Innovation Capacity</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill mix" style="width:60%;"></div></div></td>
+      <td class="num">6</td><td class="confcell"><span class="conf-tag">M-L</span></td>
+      <td>Transition requires coordination across tech, customer operations, governance.</td><td>Review escalation paths, program management → G2, G4</td></tr>
+    <tr><td class="code">DVI</td><td class="iname">Decision Velocity Index</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill neg" style="width:70%;"></div></div></td>
+      <td class="num">7</td><td class="confcell"><span class="conf-tag">M</span></td>
+      <td>Gateway retirement creates a near-term execution deadline with customer impact.</td><td>Validate migration plan, continuity metrics → G2, G4</td></tr>
+  </table>
+  <p style="font-size:8.8px;color:var(--ink-2);margin-top:8px;line-height:1.5;"><b>Calibration:</b> page-one material risks (CMR, DVI, NHI), this scorecard, and the gating framework tell one consistent story. Indices scored at lower risk with Low confidence reflect thin external visibility, not affirmative comfort — they are diligence targets, not cleared items.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 5 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 6 · INDEX IMPLICATIONS ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Index Implications for the Decision</h2>
+    <div class="legend">FULL PER-INDEX TREATMENT LIVES IN THE APPENDIX</div>
+  </div>
+  <div class="imp">
+    <h5><span>DVI</span> — The most acute underwriting issue</h5>
+    <p>The announced retirement of ePDQ/Smartpay Checkout creates a hard delivery event, not a soft transformation aspiration <span class="s">E01-S004</span>. Value can be created if migration is orderly, and destroyed quickly if deadlines slip or cutover quality is poor. Diligence must test actual migration mechanics, not roadmap language.</p>
+    <h5><span>NHI</span> — Commercial resilience under compulsion</h5>
+    <p>Merchants facing gateway retirement may accept replacement solutions, but acceptance is not retention. Forced migrations expose dissatisfaction, trigger shopping behavior, and convert dormant-account risk into realized churn. Material weakening of merchant numbers or MID trends should trigger repricing or delay.</p>
+    <h5><span>CMR</span> — Governance ambiguity as a valuation issue</h5>
+    <p>Weak accountability shows up first as execution drag and later as regulatory or operational remediation cost. If the carve-out path is not supported by clear authority, escalation rights, and compliance ownership, even a strategically attractive platform becomes difficult to govern as an asset.</p>
+    <h5><span>SMI</span> — Conditional upside, not automatic credit</h5>
+    <p>A standalone payments entity can be more focused and easier to operate against explicit targets. But strategic maturity must be demonstrated through structure, leadership, and a roadmap linking platform change to customer retention — not assumed from the partnership narrative <span class="s">E01-S002</span>.</p>
+    <h5><span>IC</span> — The hidden source of value leakage</h5>
+    <p>Coordination failures across migration, regulatory obligations, technology readiness, and customer communications surface as rising complaints, growing exceptions, and falling partner confidence. Evidence of a disciplined transition office and clear workstream integration would materially improve conviction.</p>
+    <h5><span>CPI · PFC · LC · T&amp;A</span> — Quiet, not cleared</h5>
+    <p>The four indices with lower scores carry Low confidence: external visibility is thin and no adverse signal was found, which is recorded as uncertainty rather than comfort. Each maps to a specific diligence touch-point in the gates rather than to a separate workstream.</p>
+  </div>
+
+  <div class="combo">
+    <b>KEY COMBINATIONS</b>
+    DVI + NHI define the near-term downside; CMR + SMI define medium-term investability. If delivery falters, commercial damage follows quickly — churn and service continuity are the primary investment metrics through transition.
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 6 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 7 · VALUE LEAKAGE + RED FLAGS ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Red Flags, Gating Conditions, and Risk Mitigations</h2>
+  </div>
+  <p class="body"><b>Value leakage summary.</b> The main pathway is merchant loss during gateway retirement, amplified by service disruption or weak replacement-product fit. Secondary leakage comes from governance ambiguity that slows remediation, increases cost, and clouds accountability.</p>
+
+  <div class="lev">
+    <div><span class="n">1</span><p>Tight migration governance tied to merchant retention metrics.</p></div>
+    <div><span class="n">2</span><p>Clear carve-out accountability with named owners and escalation rights.</p></div>
+    <div><span class="n">3</span><p>Service-continuity controls that protect merchants during transition.</p></div>
+  </div>
+
+  <div class="bucket">
+    <div><span class="lbl">1 · PRE-COMMIT PROOFS</span><p>Entity structure evidence, migration plan validation, attrition and MID baselines, regulatory exposure assessment.</p></div>
+    <div><span class="lbl">2 · CONTRACTUAL PROTECTIONS</span><p>Milestone-linked economics, reporting rights, reserved matters on delivery and control changes, downside protections tied to customer losses.</p></div>
+    <div><span class="lbl">3 · GO-LIVE READINESS</span><p>Cutover sign-off, incident protocols, continuity testing, contingency plans, staged transition reporting.</p></div>
+    <div><span class="lbl">4 · VALUE EXPANSION KPIS</span><p>Retention thresholds, replacement-product take-up, complaint trajectory, MID growth post-migration.</p></div>
+  </div>
+
+  <div class="section-head"><h2 class="h-section" style="font-size:14px;">Top Red Flags and Mitigations</h2></div>
+  <table class="t">
+    <tr><th>RED FLAG</th><th>WHY IT MATTERS</th><th>MITIGATION OPTIONS</th></tr>
+    <tr><td style="font-weight:700;color:var(--ink);">Forced gateway retirement deadline (31 Mar 2026)</td><td>Time pressure can convert manageable complexity into failed execution.</td><td>Milestone reviews, cutover readiness sign-off, staged transition reporting.</td></tr>
+    <tr><td style="font-weight:700;color:var(--ink);">Merchant churn / revenue leakage</td><td>Directly impairs investment economics.</td><td>Retention dashboards, targeted outreach, incentive and support programs around migration.</td></tr>
+    <tr><td style="font-weight:700;color:var(--ink);">Governance ambiguity in carve-out</td><td>Blurred accountability delays fixes and compounds all other risks.</td><td>Confirm organization design, named owners, board oversight, decision-rights map.</td></tr>
+    <tr><td style="font-weight:700;color:var(--ink);">Technology / system disruption</td><td>Outages or instability can accelerate attrition.</td><td>Incident protocols, continuity testing, contingency plans.</td></tr>
+    <tr><td style="font-weight:700;color:var(--ink);">Regulatory / fee pressure</td><td>Earnings quality may be weaker than headline volume suggests.</td><td>Exposure diligence, downside-case modeling, covenant or pricing protections.</td></tr>
+  </table>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 7 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 8 · GATES + FAILURE PATHWAY ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Gates G1–G6: Confirmatory Diligence Requirements</h2>
+    <div class="legend">MINIMUM EVIDENCE BEFORE COMMITMENT · FULL DETAIL IN APPENDIX</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>GATE REQUIREMENT</th><th>WHY IT MATTERS</th><th>DOMAIN</th></tr>
+    <tr><td class="code">G1</td><td class="iname" style="width:2in;">Confirm legal / entity structure and management accountability</td><td>Prevents governance ambiguity persisting into the operating period.</td><td style="font-family:var(--mono);font-size:7.6px;">D1</td></tr>
+    <tr><td class="code">G2</td><td class="iname" style="width:2in;">Validate migration plan and replacement-product readiness</td><td>Reduces execution slippage risk around the 31 Mar 2026 deadline.</td><td style="font-family:var(--mono);font-size:7.6px;">D2</td></tr>
+    <tr><td class="code">G3</td><td class="iname" style="width:2in;">Obtain merchant attrition, MID, and complaint trend evidence</td><td>Tests commercial resilience before and during transition.</td><td style="font-family:var(--mono);font-size:7.6px;">D3</td></tr>
+    <tr><td class="code">G4</td><td class="iname" style="width:2in;">Review service continuity and incident-response readiness</td><td>Protects go-live stability and customer confidence.</td><td style="font-family:var(--mono);font-size:7.6px;">D2</td></tr>
+    <tr><td class="code">G5</td><td class="iname" style="width:2in;">Assess regulatory / fee exposure against forward economics</td><td>Protects valuation integrity and earnings-quality assumptions.</td><td style="font-family:var(--mono);font-size:7.6px;">D3</td></tr>
+    <tr><td class="code">G6</td><td class="iname" style="width:2in;">Establish reporting rights and milestone-based protections</td><td>Preserves investor control and escalation rights during transition.</td><td style="font-family:var(--mono);font-size:7.6px;">D1</td></tr>
+  </table>
+
+  <div class="section-head" style="margin-top:14px;"><h2 class="h-section" style="font-size:14px;">The Failure Pathway These Gates Interrupt</h2></div>
+  <div class="chain">
+    <span>GOVERNANCE UNCLEAR</span><i>→</i><span>EXECUTION SLIPS</span><i>→</i><span>SERVICE DEGRADES</span><i>→</i><span>MERCHANTS CHURN</span><i>→</i><span>VALUATION COMPRESSES</span>
+  </div>
+  <p class="body" style="margin-top:10px;">Each gate addresses a distinct link in this chain. If governance is unclear, execution slips; if execution slips, service degrades; if service degrades, merchants churn; if merchants churn, the valuation thesis compresses before standalone benefits are realized. The failure-pathway register (FP1–FP5) in the Appendix traces each link to its evidence base.</p>
+
+  <div class="note">
+    <b>FAILURE PATHWAYS SUMMARY · FP1–FP5</b>
+    FP1 Merchant churn &amp; revenue leakage (gateway retirement) · FP2 Governance ambiguity (carve-out delays) · FP3 Regulatory fee pressure (margin stress) · FP4 Technology / system disruption (transition confidence) · FP5 Competitive positioning erosion (replacement offer insufficiently convincing).
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 8 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 9 · CULTURE ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Culture as Execution Capability &amp; Risks</h2>
+    <div class="legend">OPERATING BEHAVIOR UNDER PRESSURE — NOT ABSTRACT VALUES</div>
+  </div>
+  <p class="body">The organization is managing structural change while simultaneously asking customers to move off a legacy gateway — a dual pressure test that surfaces whether cultural operating norms support or undermine transformation delivery. Four dimensions matter most for this decision:</p>
+
+  <div class="cult">
+    <div>
+      <span class="n">1</span>
+      <h5>Decision-rights clarity</h5>
+      <p>During a carve-out and product retirement, people need to know who owns migration outcomes, who owns merchant communication, and who can authorize remediation quickly. If those rights are blurred between legacy structures and the emerging standalone model, execution risk rises sharply.</p>
+    </div>
+    <div>
+      <span class="n">2</span>
+      <h5>Accountability ownership</h5>
+      <p>A business can survive a difficult transition if one executive team clearly owns outcomes across regulation, technology, and customer retention. If each workstream reports success independently while merchants still leave, the operating culture is not fit for the task. Look for cross-functional outcome management, not siloed milestones.</p>
+    </div>
+    <div>
+      <span class="n">3</span>
+      <h5>Transformation absorption capacity</h5>
+      <p>The organization requires enough operational bandwidth, support staffing, and escalation discipline to absorb issues without losing service continuity. A culture that normalizes exception handling, late escalation, or unresolved ownership gaps will struggle under the combined pressure of migration and separation.</p>
+    </div>
+    <div>
+      <span class="n">4</span>
+      <h5>Control discipline &amp; partner coordination</h5>
+      <p>Healthy execution culture means problems surface early, merchant impact is tracked honestly, and teams coordinate before customers experience harm. Weak culture shows up as optimistic status reporting, slow remediation, and inconsistent merchant experience — all of which accelerate commercial damage.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:10px;">These four dimensions are directly testable in confirmatory diligence: each maps to specific gate evidence (G1, G2, G4) and to the management discussion topics on page 3. They are where Tier B validation converts cultural inference into observed operating behavior.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 9 of 10</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE 10 · ENGAGEMENT OPTIONS + CLOSE + TIER B ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Engagement Options · Investment Lens</h2>
+    <div class="legend">STRUCTURE CALIBRATED TO EVIDENCE, NOT NARRATIVE</div>
+  </div>
+  <div class="ladder">
+    <div class="rung"><span class="n">1</span><div><h5>Wait / observe</h5><p>Appropriate if attrition, control ownership, or service stability remain unproven. Better to pay slightly more for a de-risked asset than to underwrite avoidable transition losses. Monitor gateway-retirement execution and retention signals.</p></div></div>
+    <div class="rung"><span class="n">2</span><div><h5>Staged investment / milestone-based capital deployment</h5><p>Best fit where strategic upside exists but execution risk is unresolved. Link economics or capital release to migration completion, retention thresholds, and operating-separation milestones.</p></div></div>
+    <div class="rung"><span class="n">3</span><div><h5>Minority investment with enhanced governance rights</h5><p>Suitable if conviction is improving but migration evidence is incomplete. Information rights, transition milestone reporting, reserved matters around major delivery or control changes.</p></div></div>
+    <div class="rung"><span class="n">4</span><div><h5>Majority stake after confirmatory gates</h5><p>Suitable only after governance clarity, migration execution, and merchant retention are demonstrated across G1–G6. Strongest value-creation potential if execution delivers.</p></div></div>
+  </div>
+
+  <div class="section-head" style="margin-top:12px;"><h2 class="h-section" style="font-size:14px;">Final Decision Close</h2></div>
+  <div class="close">
+    <div class="label">
+      <div class="lbl">RECOMMENDATION</div>
+      <div class="verdict">Conditional Proceed</div>
+    </div>
+    <div class="body">
+      <p>In plain English: invest only if the business can prove the standalone model is governable and merchant migration is executing without material commercial damage. <b>Conviction increases with:</b> confirmed entity and accountability evidence (G1); credible migration and continuity reporting (G2, G4); observable retention stability (G3); regulatory alignment against forward economics (G5); milestone-linked protections (G6). <b>Conviction reduces with:</b> rising churn or weakening MID trends; blurred decision rights; disruption signals around retirement; governance ambiguity persisting past initial diligence. <b>First safe operating agenda:</b> board-level transition committee, weekly migration and churn reporting, cross-functional governance integration, milestone-linked value creation.</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:12px;"><h2 class="h-section" style="font-size:14px;">Tier B Validation Plan</h2></div>
+  <div class="bucket">
+    <div><span class="lbl">PRE-COMMIT PROOF</span><p>Entity filings and org design (G1); migration plan and readiness metrics (G2); attrition / MID / complaint baselines (G3).</p></div>
+    <div><span class="lbl">CONTRACTUAL PROTECTION</span><p>Milestone-linked economics, reporting rights, reserved matters, downside protections tied to customer losses (G6).</p></div>
+    <div><span class="lbl">GO-LIVE READINESS</span><p>Cutover sign-off, incident protocols, continuity testing, contingency plans (G4).</p></div>
+    <div><span class="lbl">VALUE EXPANSION</span><p>Retention thresholds, replacement take-up, complaint trajectory, post-migration MID growth (G3, G5).</p></div>
+  </div>
+
+  <p class="method">METHOD · Tier A public-signal proxy. Composite Execution Risk derives from the nine-index scorecard under the stated weights provenance; gates, failure pathways, value-leakage rows, and all source anchors [E01-S###] trace to the Foundation Pack evidence register reproduced in the Technical Appendix &amp; Traceability Pack (separate artifact). This report supports — and does not replace — financial, legal, and operational diligence.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 10 of 10</b></span>
+  </footer>
+</section>
+
+</body>
+</html>

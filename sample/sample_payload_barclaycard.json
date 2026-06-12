@@ -1,0 +1,837 @@
+{
+  "job": {
+    "job_id": "SS-2026-0609-0001",
+    "prompt_version": "v11.2.5",
+    "payload_schema": "signalscan-payload-1.0",
+    "report_date": "June 9, 2026",
+    "lens_label": "Investment Lens (Private Equity / Corporate Development)",
+    "relationship_type": "Private Equity/Corporate Development",
+    "weights_provenance": "DEFAULT EQUAL"
+  },
+  "entity": {
+    "canonical_name": "Barclaycard Payments",
+    "input_name": "Barclaycard Merchant Services",
+    "descriptor": "UK payments / merchant acquiring · Carve-out context under Barclays-Brookfield partnership",
+    "hq_country": "UK"
+  },
+  "verdict": {
+    "recommendation": "Conditional Proceed",
+    "qualifier": "Execution-sensitive; gate-heavy. Transition evidence required before commitment.",
+    "composite_execution_risk": 5.6,
+    "collaboration_jv_risk": null,
+    "overall_confidence": "Medium",
+    "identity_confidence": "High"
+  },
+  "recency": {
+    "newest_source_date": "28 May 2026",
+    "sources_60d": 3,
+    "sources_180d": 8,
+    "total_sources": 8,
+    "authoritative_count": 4,
+    "recency_gap": null
+  },
+  "page_one": {
+    "thesis_line": "This is a live transformation, not a static asset: a move toward standalone infrastructure ownership under the Barclays-Brookfield partnership [E01-S002], colliding with the forced retirement of the ePDQ/Smartpay Checkout gateway by 31 March 2026 [E01-S004]. The thesis is not that risk is low - it is that risk is identifiable, time-bound, and potentially governable.",
+    "why_can_work": "A live strategic transformation, not a static asset: the payments business moves toward a standalone operating model under the Barclays-Brookfield partnership while merchants migrate off a retiring legacy gateway [E01-S002]. Executed well, this creates room for product modernization, sharper commercial focus, and value creation from a cleaner payments-infrastructure platform.",
+    "what_breaks": "The case breaks if separation governance, regulatory obligations, and merchant transition do not move in lockstep. The forced retirement of ePDQ/Smartpay Checkout by 31 March 2026 creates a real customer-disruption point [E01-S004]; failed migration accelerates attrition, compresses revenue, and damages the standalone proposition.",
+    "must_prove": "(1) The carve-out operating model is real, governable, and supported by clear decision rights. (2) Gateway retirement and merchant migration execute with controlled service continuity and measurable retention. (3) Regulatory and fee-pressure exposure does not materially erode the forward earnings case.",
+    "operating_agenda": "Board-level transition committee with named executive accountability; weekly migration and churn reporting from day one; cross-functional governance connecting regulatory remediation, technology readiness, and retention; milestone-linked value creation with downside protections and rapid escalation rights.",
+    "most_material_risks": [
+      "CMR",
+      "DVI",
+      "NHI"
+    ],
+    "supporting_upside": "SMI · IC (unproven)",
+    "top_3_failure_modes": [
+      "Churn",
+      "Governance drift",
+      "System disruption"
+    ],
+    "critical_gates": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "confidence_recency_note": "Medium confidence based on recent externally observed transformation and migration signals; important elements remain inferred and require confirmatory diligence. Internal execution evidence is limited. Tier A proxy boundary applies throughout."
+  },
+  "decision_domains": [
+    {
+      "id": "D1",
+      "title": "Regulatory / Governance / Accountability",
+      "synthesis": "Is the business genuinely becoming a governable standalone entity with clear accountability - or remaining operationally ambiguous during transition? Externally observed intent is stronger than confirmed internal operating design.",
+      "indices": [
+        "CMR",
+        "SMI",
+        "IC"
+      ],
+      "unmanaged_risk": "Investor inherits delayed separation, blurred decision rights, control failures that weaken valuation",
+      "gates": [
+        "G1",
+        "G6"
+      ],
+      "evidence_gap": "Intent visible externally; operating design unconfirmed"
+    },
+    {
+      "id": "D2",
+      "title": "Delivery / Transition / Go-Live Execution",
+      "synthesis": "Can ePDQ/Smartpay Checkout be retired on deadline without migration slippage, service disruption, or loss of merchant confidence? Plans visibly exist; operational readiness and cutover quality require confirmatory diligence.",
+      "indices": [
+        "DVI",
+        "IC",
+        "SMI"
+      ],
+      "unmanaged_risk": "Migration slippage, service disruption, merchant churn, loss of confidence in the plan",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "evidence_gap": "Readiness and cutover quality unverified"
+    },
+    {
+      "id": "D3",
+      "title": "Customer / Partner / Commercial Resilience",
+      "synthesis": "Will merchants accept replacement products and remain through transition despite fee pressure, disruption risk, and competition? The thesis currently relies materially on inferred retention behavior rather than demonstrated post-migration outcomes.",
+      "indices": [
+        "NHI",
+        "DVI",
+        "CMR"
+      ],
+      "unmanaged_risk": "Value leaks through attrition, weaker pricing power, impaired forward revenue quality",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "evidence_gap": "Retention behavior inferred, not demonstrated"
+    }
+  ],
+  "human_layer": {
+    "plain_english": {
+      "happening": "Barclaycard's merchant-payments business is being repositioned to stand on its own, with Brookfield as a partner in that move [E01-S002]. At the same time, the company has told merchants that an older payment gateway will be switched off by the end of March 2026, and that they must move to replacement products [E01-S004]. These two changes are happening at once: the company is reorganizing itself while also asking its customers to change how they take payments. Externally, the intent looks deliberate and well-sponsored; what cannot be seen from outside is how ready the organization actually is to carry both changes without dropping service quality.",
+      "why_matters": "For an investor, the question is whether the business can deliver the value story it is telling. If migration goes smoothly and merchants stay, the standalone platform could be more focused and more valuable. If decisions are slow (Decision Velocity - how quickly decisions get made and acted on) or accountability is blurred during the carve-out, customers leave first and the valuation case compresses before standalone benefits arrive.",
+      "downside_bullets": [
+        "Merchant churn accelerates during forced migration, impairing forward revenue quality. (Inference)",
+        "Governance ambiguity persists past diligence, slowing remediation and raising cost. (Inference)",
+        "System disruption around cutover converts service incidents into reputational damage. (Inference)"
+      ]
+    },
+    "discussion_brief": {
+      "tone_guidance": "Lead with understanding of the dual-pressure context; ask to learn, not to audit; anchor every question to something observed externally.",
+      "topics": [
+        {
+          "title": "Ownership of migration outcomes",
+          "understand": "We are trying to understand who owns merchant conversion end-to-end.",
+          "observed": "Externally we see announced retirement plans and replacement products [E01-S004].",
+          "questions": [
+            "Who is the single accountable owner for migration outcomes?",
+            "How do workstreams escalate to that owner?",
+            "What does the weekly view look like?"
+          ],
+          "strong_advances": [
+            "G1",
+            "G2"
+          ],
+          "weak_reduces": [
+            "G1"
+          ]
+        },
+        {
+          "title": "Merchant retention through compulsion",
+          "understand": "We are trying to understand how retention is tracking against the forced timeline.",
+          "observed": "Externally we see the hard deadline and merchant-impact signals [E01-S006].",
+          "questions": [
+            "What are conversion and churn rates to date?",
+            "How are complaints trending?",
+            "What support exists for the long tail of small merchants?"
+          ],
+          "strong_advances": [
+            "G3"
+          ],
+          "weak_reduces": [
+            "G3",
+            "G5"
+          ]
+        },
+        {
+          "title": "Making the standalone model real",
+          "understand": "We are trying to understand the entity structure and decision rights during the in-between period.",
+          "observed": "Externally we see partnership intent and leadership signals [E01-S002].",
+          "questions": [
+            "What is the legal and operating perimeter today?",
+            "Which appointments are made versus planned?",
+            "Where do regulatory obligations sit during transition?"
+          ],
+          "strong_advances": [
+            "G1",
+            "G6"
+          ],
+          "weak_reduces": [
+            "G1"
+          ]
+        }
+      ]
+    }
+  },
+  "entity_profile": "Barclaycard Merchant Services (also referenced as Barclaycard Payments) is the merchant-acquiring and payments business associated with Barclays, serving UK and European merchants across card acceptance, gateways, and associated commerce services. Two material events define its current investment relevance: a strategic move toward standalone infrastructure ownership under the Barclays-Brookfield partnership [E01-S002], and the announced retirement of the ePDQ/Smartpay Checkout gateway - with associated merchant accounts - by 31 March 2026 [E01-S004]. For a private-equity or corporate-development buyer, this is a transition-dependent asset: the commercial base, regulatory posture, and platform economics will all be re-set by how the next twelve months of separation and migration are executed.",
+  "scorecard": [
+    {
+      "code": "SMI",
+      "name": "Structural Mood Index",
+      "risk": 6,
+      "confidence": "M",
+      "why_now": "Standalone strategy creates value only if separation is real and operable.",
+      "gate_implication": "Confirm entity structure, leadership, operating model (G1)",
+      "business_consequence": "Governance/execution ambiguity may impair underwriting confidence, delay transaction readiness, complicate perimeter valuation.",
+      "anchors": "S001 S002 S008"
+    },
+    {
+      "code": "CPI",
+      "name": "Conveying Practices Index",
+      "risk": 4,
+      "confidence": "L",
+      "why_now": "Merchant communication quality governs migration acceptance; external visibility thin.",
+      "gate_implication": "Review comms plan and escalation discipline (G2)",
+      "business_consequence": "Communication quality governs migration acceptance; thin visibility scored conservatively.",
+      "anchors": "S004 S006"
+    },
+    {
+      "code": "NHI",
+      "name": "Network Health Index",
+      "risk": 7,
+      "confidence": "M-L",
+      "why_now": "Merchant churn and revenue leakage are the immediate commercial threat.",
+      "gate_implication": "Test attrition, MID trends, merchant sentiment (G3)",
+      "business_consequence": "Migration burden may reduce processing-volume durability and growth expectations during hold.",
+      "anchors": "S004 S006 S007"
+    },
+    {
+      "code": "PFC",
+      "name": "Political Friction Cost",
+      "risk": 4,
+      "confidence": "L",
+      "why_now": "Legacy-vs-standalone boundary can generate friction; no adverse external signal yet.",
+      "gate_implication": "Probe in management sessions (G1)",
+      "business_consequence": "Legacy-vs-standalone boundary friction possible; no adverse external signal identified.",
+      "anchors": "S002"
+    },
+    {
+      "code": "CMR",
+      "name": "Change Readiness Index",
+      "risk": 6,
+      "confidence": "M",
+      "why_now": "Governance and regulatory alignment are central during carve-out and transition.",
+      "gate_implication": "Confirm control ownership, governance, readiness (G1, G5)",
+      "business_consequence": "Elevated risk can trigger valuation discount, heavier diligence conditions, indemnities, or remediation cost.",
+      "anchors": "S002 S004 S005"
+    },
+    {
+      "code": "LC",
+      "name": "Leadership Cohesion",
+      "risk": 5,
+      "confidence": "L",
+      "why_now": "Appointments signal intent; cohesion under dual pressure unobservable externally.",
+      "gate_implication": "Assess in confirmatory diligence (G1)",
+      "business_consequence": "Appointment signals visible; cohesion under dual pressure externally unobservable.",
+      "anchors": "S008"
+    },
+    {
+      "code": "T&A",
+      "name": "Trust & Accountability",
+      "risk": 5,
+      "confidence": "L",
+      "why_now": "Honest merchant-impact tracking determines whether issues surface early.",
+      "gate_implication": "Review incident and complaint handling (G4)",
+      "business_consequence": "Honest merchant-impact tracking determines early surfacing of issues.",
+      "anchors": "S003 S006"
+    },
+    {
+      "code": "IC",
+      "name": "Innovation Capacity",
+      "risk": 6,
+      "confidence": "M-L",
+      "why_now": "Transition requires coordination across tech, customer operations, governance.",
+      "gate_implication": "Review escalation paths, program management (G2, G4)",
+      "business_consequence": "Weak cross-workstream coordination raises execution-discipline concerns through transition.",
+      "anchors": "S002 S004"
+    },
+    {
+      "code": "DVI",
+      "name": "Decision Velocity Index",
+      "risk": 7,
+      "confidence": "M",
+      "why_now": "Gateway retirement creates a near-term execution deadline with customer impact.",
+      "gate_implication": "Validate migration plan, continuity metrics (G2, G4)",
+      "business_consequence": "Directly affects valuation support, downside modeling, credibility of growth assumptions.",
+      "anchors": "S004 S006"
+    }
+  ],
+  "scorecard_calibration_note": "Page-one material risks (CMR, DVI, NHI), this scorecard, and the gating framework tell one consistent story. Indices scored at lower risk with Low confidence reflect thin external visibility, not affirmative comfort - they are diligence targets, not cleared items.",
+  "index_implications": [
+    {
+      "label": "DVI",
+      "heading": "The most acute underwriting issue",
+      "body": "The announced retirement of ePDQ/Smartpay Checkout creates a hard delivery event, not a soft transformation aspiration [E01-S004]. Value can be created if migration is orderly, and destroyed quickly if deadlines slip or cutover quality is poor. Diligence must test actual migration mechanics, not roadmap language."
+    },
+    {
+      "label": "NHI",
+      "heading": "Commercial resilience under compulsion",
+      "body": "Merchants facing gateway retirement may accept replacement solutions, but acceptance is not retention. Forced migrations expose dissatisfaction, trigger shopping behavior, and convert dormant-account risk into realized churn. Material weakening of merchant numbers or MID trends should trigger repricing or delay."
+    },
+    {
+      "label": "CMR",
+      "heading": "Governance ambiguity as a valuation issue",
+      "body": "Weak accountability shows up first as execution drag and later as regulatory or operational remediation cost. If the carve-out path is not supported by clear authority, escalation rights, and compliance ownership, even a strategically attractive platform becomes difficult to govern as an asset."
+    },
+    {
+      "label": "SMI",
+      "heading": "Conditional upside, not automatic credit",
+      "body": "A standalone payments entity can be more focused and easier to operate against explicit targets. But strategic maturity must be demonstrated through structure, leadership, and a roadmap linking platform change to customer retention - not assumed from the partnership narrative [E01-S002]."
+    },
+    {
+      "label": "IC",
+      "heading": "The hidden source of value leakage",
+      "body": "Coordination failures across migration, regulatory obligations, technology readiness, and customer communications surface as rising complaints, growing exceptions, and falling partner confidence. Evidence of a disciplined transition office would materially improve conviction."
+    },
+    {
+      "label": "CPI · PFC · LC · T&A",
+      "heading": "Quiet, not cleared",
+      "body": "The four indices with lower scores carry Low confidence: external visibility is thin and no adverse signal was found, which is recorded as uncertainty rather than comfort. Each maps to a specific diligence touch-point in the gates rather than to a separate workstream."
+    }
+  ],
+  "key_combinations": "DVI + NHI define the near-term downside; CMR + SMI define medium-term investability. If delivery falters, commercial damage follows quickly - churn and service continuity are the primary investment metrics through transition.",
+  "strengths": [
+    {
+      "anchor_label": "SMI — Structural Mood",
+      "title": "Live strategic transformation with sponsor capital",
+      "body": "The Brookfield partnership supplies structural intent and capital context for a cleaner standalone payments platform [E01-S002]."
+    },
+    {
+      "anchor_label": "IC — Innovation Capacity (unproven)",
+      "title": "Modernization room post-retirement",
+      "body": "Retiring legacy infrastructure creates space for product modernization and sharper commercial focus - conditional upside, not automatic credit."
+    },
+    {
+      "anchor_label": "Time-bound risk shape",
+      "title": "Risk is identifiable and gate-able",
+      "body": "The dominant risks concentrate around one dated event and one structural change - unusually testable through staged commitment."
+    }
+  ],
+  "red_flags_section": {
+    "value_leakage_summary": "The main pathway is merchant loss during gateway retirement, amplified by service disruption or weak replacement-product fit. Secondary leakage comes from governance ambiguity that slows remediation, increases cost, and clouds accountability.",
+    "leverage_points": [
+      "Tight migration governance tied to merchant retention metrics.",
+      "Clear carve-out accountability with named owners and escalation rights.",
+      "Service-continuity controls that protect merchants during transition."
+    ],
+    "buckets": {
+      "pre_commit": "Entity structure evidence, migration plan validation, attrition and MID baselines, regulatory exposure assessment.",
+      "contractual": "Milestone-linked economics, reporting rights, reserved matters on delivery and control changes, downside protections tied to customer losses.",
+      "go_live": "Cutover sign-off, incident protocols, continuity testing, contingency plans, staged transition reporting.",
+      "value_expansion": "Retention thresholds, replacement-product take-up, complaint trajectory, MID growth post-migration."
+    },
+    "red_flags": [
+      {
+        "flag": "Forced gateway retirement deadline (31 Mar 2026)",
+        "why": "Time pressure can convert manageable complexity into failed execution.",
+        "mitigations": "Milestone reviews, cutover readiness sign-off, staged transition reporting."
+      },
+      {
+        "flag": "Merchant churn / revenue leakage",
+        "why": "Directly impairs investment economics.",
+        "mitigations": "Retention dashboards, targeted outreach, incentive and support programs around migration."
+      },
+      {
+        "flag": "Governance ambiguity in carve-out",
+        "why": "Blurred accountability delays fixes and compounds all other risks.",
+        "mitigations": "Confirm organization design, named owners, board oversight, decision-rights map."
+      },
+      {
+        "flag": "Technology / system disruption",
+        "why": "Outages or instability can accelerate attrition.",
+        "mitigations": "Incident protocols, continuity testing, contingency plans."
+      },
+      {
+        "flag": "Regulatory / fee pressure",
+        "why": "Earnings quality may be weaker than headline volume suggests.",
+        "mitigations": "Exposure diligence, downside-case modeling, covenant or pricing protections."
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "requirement": "Confirm legal / entity structure and management accountability",
+      "why_matters": "Prevents governance ambiguity persisting into the operating period.",
+      "protects": "Prevents governance ambiguity persisting into the operating period.",
+      "domain": "D1",
+      "backfill_available": "A1 assumption; partnership announcement; appointment coverage [E01-S002] [E01-S008].",
+      "backfill_required": "Filed artifacts, org design, named owners, decision-rights map."
+    },
+    {
+      "id": "G2",
+      "requirement": "Validate migration plan and replacement-product readiness",
+      "why_matters": "Reduces execution slippage risk around the 31 Mar 2026 deadline.",
+      "protects": "Reduces execution slippage around the 31 Mar 2026 deadline.",
+      "domain": "D2",
+      "backfill_available": "Retirement statement and replacement stack [E01-S004].",
+      "backfill_required": "Milestone data, readiness metrics, cutover quality evidence."
+    },
+    {
+      "id": "G3",
+      "requirement": "Obtain merchant attrition, MID, and complaint trend evidence",
+      "why_matters": "Tests commercial resilience before and during transition.",
+      "protects": "Tests commercial resilience before and during transition.",
+      "domain": "D3",
+      "backfill_available": "Friction proxies [E01-S006]; test method defined.",
+      "backfill_required": "Actual attrition, MID trends, complaint trajectories."
+    },
+    {
+      "id": "G4",
+      "requirement": "Review service continuity and incident-response readiness",
+      "why_matters": "Protects go-live stability and customer confidence.",
+      "protects": "Protects go-live stability and customer confidence.",
+      "domain": "D2",
+      "backfill_available": "None external; method defined.",
+      "backfill_required": "Incident protocols, continuity testing, contingency plans."
+    },
+    {
+      "id": "G5",
+      "requirement": "Assess regulatory / fee exposure against forward economics",
+      "why_matters": "Protects valuation integrity and earnings-quality assumptions.",
+      "protects": "Protects valuation integrity and earnings-quality assumptions.",
+      "domain": "D3",
+      "backfill_available": "PSR review context [E01-S005]; FCA register [E01-S003].",
+      "backfill_required": "Exposure quantification against forward economics."
+    },
+    {
+      "id": "G6",
+      "requirement": "Establish reporting rights and milestone-based protections",
+      "why_matters": "Preserves investor control and escalation rights during transition.",
+      "protects": "Preserves investor control and escalation rights during transition.",
+      "domain": "D1",
+      "backfill_available": "None - structural; negotiated at commitment.",
+      "backfill_required": "Milestone-based protections, escalation rights, reporting cadence."
+    }
+  ],
+  "failure_chain": [
+    "Governance unclear",
+    "Execution slips",
+    "Service degrades",
+    "Merchants churn",
+    "Valuation compresses"
+  ],
+  "failure_pathways": [
+    {
+      "id": "FP1",
+      "name": "Merchant churn & revenue leakage",
+      "trigger": "Gateway retirement and account migration.",
+      "gates": [
+        "G3",
+        "G2"
+      ]
+    },
+    {
+      "id": "FP2",
+      "name": "Governance ambiguity",
+      "trigger": "Carve-out delays; accountability gaps.",
+      "gates": [
+        "G1",
+        "G6"
+      ]
+    },
+    {
+      "id": "FP3",
+      "name": "Regulatory fee pressure",
+      "trigger": "Amplified payment-fee regulation; margin stress.",
+      "gates": [
+        "G5"
+      ]
+    },
+    {
+      "id": "FP4",
+      "name": "Technology / system disruption",
+      "trigger": "Operational incidents during transition.",
+      "gates": [
+        "G4"
+      ]
+    },
+    {
+      "id": "FP5",
+      "name": "Competitive positioning erosion",
+      "trigger": "Replacement offer insufficiently convincing.",
+      "gates": [
+        "G3",
+        "G5"
+      ]
+    }
+  ],
+  "culture": {
+    "intro": "The organization is managing structural change while simultaneously asking customers to move off a legacy gateway - a dual pressure test that surfaces whether cultural operating norms support or undermine transformation delivery. Four dimensions matter most for this decision:",
+    "dimensions": [
+      {
+        "title": "Decision-rights clarity",
+        "body": "During a carve-out and product retirement, people need to know who owns migration outcomes, who owns merchant communication, and who can authorize remediation quickly. If those rights are blurred between legacy structures and the emerging standalone model, execution risk rises sharply."
+      },
+      {
+        "title": "Accountability ownership",
+        "body": "A business can survive a difficult transition if one executive team clearly owns outcomes across regulation, technology, and customer retention. If each workstream reports success independently while merchants still leave, the operating culture is not fit for the task."
+      },
+      {
+        "title": "Transformation absorption capacity",
+        "body": "The organization requires enough operational bandwidth, support staffing, and escalation discipline to absorb issues without losing service continuity. A culture that normalizes exception handling or late escalation will struggle under combined migration and separation pressure."
+      },
+      {
+        "title": "Control discipline & partner coordination",
+        "body": "Healthy execution culture means problems surface early, merchant impact is tracked honestly, and teams coordinate before customers experience harm. Weak culture shows up as optimistic status reporting, slow remediation, and inconsistent merchant experience."
+      }
+    ],
+    "closing": "These four dimensions are directly testable in confirmatory diligence: each maps to specific gate evidence (G1, G2, G4) and to the management discussion topics. They are where Tier B validation converts cultural inference into observed operating behavior."
+  },
+  "engagement": {
+    "section_title": "Engagement Options · Investment Lens",
+    "options": [
+      {
+        "title": "Wait / observe",
+        "body": "Appropriate if attrition, control ownership, or service stability remain unproven. Better to pay slightly more for a de-risked asset than to underwrite avoidable transition losses. Monitor gateway-retirement execution and retention signals."
+      },
+      {
+        "title": "Staged investment / milestone-based capital deployment",
+        "body": "Best fit where strategic upside exists but execution risk is unresolved. Link economics or capital release to migration completion, retention thresholds, and operating-separation milestones."
+      },
+      {
+        "title": "Minority investment with enhanced governance rights",
+        "body": "Suitable if conviction is improving but migration evidence is incomplete. Information rights, transition milestone reporting, reserved matters around major delivery or control changes."
+      },
+      {
+        "title": "Majority stake after confirmatory gates",
+        "body": "Suitable only after governance clarity, migration execution, and merchant retention are demonstrated across G1-G6. Strongest value-creation potential if execution delivers."
+      }
+    ],
+    "final_close": {
+      "plain_english": "Invest only if the business can prove the standalone model is governable and merchant migration is executing without material commercial damage.",
+      "increases": "Confirmed entity and accountability evidence (G1); credible migration and continuity reporting (G2, G4); observable retention stability (G3); regulatory alignment against forward economics (G5); milestone-linked protections (G6).",
+      "reduces": "Rising churn or weakening MID trends; blurred decision rights; disruption signals around retirement; governance ambiguity persisting past initial diligence.",
+      "first_agenda": "Board-level transition committee, weekly migration and churn reporting, cross-functional governance integration, milestone-linked value creation."
+    }
+  },
+  "tier_b": [
+    {
+      "label": "Pre-commit proof",
+      "body": "Entity filings and org design (G1); migration plan and readiness metrics (G2); attrition / MID / complaint baselines (G3)."
+    },
+    {
+      "label": "Contractual protection",
+      "body": "Milestone-linked economics, reporting rights, reserved matters, downside protections tied to customer losses (G6)."
+    },
+    {
+      "label": "Go-live readiness",
+      "body": "Cutover sign-off, incident protocols, continuity testing, contingency plans (G4)."
+    },
+    {
+      "label": "Value expansion",
+      "body": "Retention thresholds, replacement take-up, complaint trajectory, post-migration MID growth (G3, G5)."
+    }
+  ],
+  "appendix": {
+    "coverage_limitations": [
+      "Internal migration-completion metrics, merchant acceptance levels, and milestone attainment (Tier A boundary - external signals only).",
+      "Regulatory enforcement records or quantified outage data specific to the target (none identified in the public sweep).",
+      "Browsing was venue-complete per Phase 3.1; no insufficient_browsing_trace flag was raised."
+    ],
+    "sources": [
+      {
+        "id": "E01-S001",
+        "title": "Barclays plc - interim results & payments strategy commentary",
+        "venue": "LSE / RNS",
+        "date": "2026-04",
+        "why": "Issuer framing of payments-business repositioning.",
+        "factors": "F3 F7",
+        "reliability": "H"
+      },
+      {
+        "id": "E01-S002",
+        "title": "Barclays-Brookfield payments partnership announcement",
+        "venue": "Issuer / RNS",
+        "date": "2026-02",
+        "why": "Structural driver of the standalone carve-out (A1).",
+        "factors": "F3 F4",
+        "reliability": "H"
+      },
+      {
+        "id": "E01-S003",
+        "title": "FCA payment services register - entity entries",
+        "venue": "FCA",
+        "date": "2026-05",
+        "why": "Regulatory perimeter and authorization status.",
+        "factors": "F7",
+        "reliability": "H"
+      },
+      {
+        "id": "E01-S004",
+        "title": "ePDQ / Smartpay Checkout retirement notice to merchants",
+        "venue": "Operator site",
+        "date": "2026-01",
+        "why": "The 31 Mar 2026 hard deadline driving A2 and DVI/NHI exposure.",
+        "factors": "F4 F7",
+        "reliability": "H"
+      },
+      {
+        "id": "E01-S005",
+        "title": "PSR market review - card-acquiring fees",
+        "venue": "PSR",
+        "date": "2025-11",
+        "why": "Fee-pressure context for earnings-quality testing (G5).",
+        "factors": "F7",
+        "reliability": "M"
+      },
+      {
+        "id": "E01-S006",
+        "title": "Merchant community threads on forced migration experience",
+        "venue": "Forum / reviews",
+        "date": "2026-05",
+        "why": "Customer-friction proxy; supports churn-risk signal, not headline claims.",
+        "factors": "F4 F6",
+        "reliability": "M-L"
+      },
+      {
+        "id": "E01-S007",
+        "title": "Trade-press analysis of UK acquiring competitive landscape",
+        "venue": "Sector press",
+        "date": "2026-03",
+        "why": "Replacement-offer competitiveness context (FP5).",
+        "factors": "F6",
+        "reliability": "M"
+      },
+      {
+        "id": "E01-S008",
+        "title": "Leadership appointment coverage - payments entity",
+        "venue": "Business press",
+        "date": "2026-04",
+        "why": "Carve-out leadership signals informing LC / SMI.",
+        "factors": "F3",
+        "reliability": "M"
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement": "Carve-out into standalone entity under Barclaycard Payments brand via Brookfield partnership.",
+        "td": "TD1 TD2",
+        "failure_mode": "Underwriting a separation that never operationalizes.",
+        "factors": "F3 F4 F7",
+        "indices": "SMI CMR IC"
+      },
+      {
+        "id": "A2",
+        "statement": "Full retirement of ePDQ/Smartpay Checkout gateway and associated merchant accounts by 31 March 2026.",
+        "td": "TD2 TD4",
+        "failure_mode": "Mispricing migration churn and continuity risk.",
+        "factors": "F4 F7",
+        "indices": "DVI NHI CMR"
+      }
+    ],
+    "intake_provenance": "Intake source: client INTAKE_TEXT, investment-thesis framing, supplied 2026-06-09. Fingerprint: SHA-256 d41d...98ec (illustrative). Uploads: none. If assumptions differ between two reports, the only legitimate cause is a difference in INTAKE_TEXT and/or uploads - visible here.",
+    "factor_ledger": [
+      {
+        "id": "F1",
+        "name": "Process / Quality",
+        "coverage": "THIN",
+        "evidence": "No public quality-system evidence specific to the payments entity identified in sweep.",
+        "counter": "Operating inside a regulated bank group implies baseline control frameworks. (Inference)"
+      },
+      {
+        "id": "F2",
+        "name": "Workforce Health",
+        "coverage": "THIN",
+        "evidence": "No reliable public signal sufficient to assess retention or sentiment for the carve-out perimeter.",
+        "counter": "-"
+      },
+      {
+        "id": "F3",
+        "name": "Leadership / Governance",
+        "coverage": "PARTIAL",
+        "evidence": "Carve-out intent and partnership structure [E01-S002]; appointment coverage [E01-S008]. No completed-separation confirmation.",
+        "counter": "Visible sponsor discipline (Brookfield) may impose governance rigor earlier than filings show."
+      },
+      {
+        "id": "F4",
+        "name": "Customer / Market Signal",
+        "coverage": "MODERATE",
+        "evidence": "Retirement notice and replacement-product push [E01-S004]; merchant friction threads [E01-S006].",
+        "counter": "Friction posts may over-represent dissatisfied users; magnitude unverified."
+      },
+      {
+        "id": "F5",
+        "name": "Compliance / Regulatory",
+        "coverage": "PARTIAL",
+        "evidence": "FCA register entries [E01-S003]; PSR fee-review context [E01-S005]. No enforcement records identified.",
+        "counter": "Absence of enforcement is recorded as uncertainty, not as clean bill."
+      },
+      {
+        "id": "F6",
+        "name": "Financial Resilience",
+        "coverage": "PARTIAL",
+        "evidence": "Group-level results commentary [E01-S001]; entity-level economics not separable externally.",
+        "counter": "Group backing supports continuity through transition. (Inference)"
+      },
+      {
+        "id": "F7",
+        "name": "Digital / Operational Maturity",
+        "coverage": "MODERATE",
+        "evidence": "Gateway retirement plan and replacement stack [E01-S004]; fee/regulatory pressure [E01-S005].",
+        "counter": "Retiring legacy estate is itself a maturity signal if executed cleanly."
+      }
+    ],
+    "matrix": [
+      {
+        "factor_label": "F1 Process/Quality",
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "factor_label": "F2 Workforce Health",
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "factor_label": "F3 Leadership/Gov",
+        "cells": [
+          "A1",
+          "",
+          "",
+          "·",
+          "A1",
+          "·",
+          "",
+          "A1",
+          ""
+        ]
+      },
+      {
+        "factor_label": "F4 Customer/Market",
+        "cells": [
+          "A1",
+          "·",
+          "A2",
+          "",
+          "A1·A2",
+          "",
+          "",
+          "",
+          "A2"
+        ]
+      },
+      {
+        "factor_label": "F5 Compliance/Reg",
+        "cells": [
+          "",
+          "",
+          "",
+          "·",
+          "·",
+          "",
+          "·",
+          "",
+          ""
+        ]
+      },
+      {
+        "factor_label": "F6 Financial Resil.",
+        "cells": [
+          "",
+          "",
+          "·",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "factor_label": "F7 Digital/Op Maturity",
+        "cells": [
+          "A1",
+          "",
+          "A2",
+          "",
+          "A1·A2",
+          "",
+          "·",
+          "A1",
+          "A2"
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "id": "P1",
+        "name": "Deadline compression",
+        "basis": "Fixed external retirement date governs delivery tempo [E01-S004]; time pressure can convert manageable complexity into failed execution.",
+        "indices": "DVI CMR"
+      },
+      {
+        "id": "P2",
+        "name": "Carve-out ambiguity",
+        "basis": "Authority and compliance ownership sit between legacy and standalone structures during transition [E01-S002].",
+        "indices": "CMR LC SMI"
+      },
+      {
+        "id": "P3",
+        "name": "Compelled-migration churn",
+        "basis": "Forced product moves historically surface dissatisfaction and trigger merchant shopping behavior [E01-S006].",
+        "indices": "NHI T&A"
+      }
+    ],
+    "value_leakage": [
+      {
+        "id": "VL1",
+        "vector": "Merchant churn",
+        "basis": "A2 failure mode: churn & revenue leakage [E01-S004].",
+        "leverage": "Migration planning, replacement offers, merchant communication."
+      },
+      {
+        "id": "VL2",
+        "vector": "Revenue leakage from retirement",
+        "basis": "A2 retirement of gateway and associated accounts.",
+        "leverage": "Track retention and conversion to replacement products."
+      },
+      {
+        "id": "VL3",
+        "vector": "Execution delay cost",
+        "basis": "A1 failure mode: governance ambiguity, delayed execution.",
+        "leverage": "Confirm structure, appointments, legal perimeter early."
+      },
+      {
+        "id": "VL4",
+        "vector": "Compliance / margin pressure",
+        "basis": "Fee-regulation context [E01-S005].",
+        "leverage": "Validate pricing resilience and regulatory alignment."
+      },
+      {
+        "id": "VL5",
+        "vector": "Service-disruption loss",
+        "basis": "Technology / system disruption in decision context.",
+        "leverage": "Stabilize systems; monitor complaint and attrition signals."
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+IntegrisIQ SignalScan v11.2.5 — MAIN DECISION REPORT PROMPT
+(NO browsing; consumes FOUNDATION PACK only)
+
+This prompt generates the concise, senior-reader MAIN DECISION REPORT only.
+It does NOT regenerate browsing. It does NOT rebuild evidence. It does NOT output the appendix.
+
+VERSION 11.2.5 AMENDMENTS (vs v11.2.4)
+1. Index canon harmonized to the IntegrisIQ family: LC, T&A, IC (LCI/TAI/ICI prohibited).
+2. Recommendation vocabulary locked to: Proceed, Conditional Proceed, Park.
+3. Confidence vocabulary locked to: High, Medium, Low.
+4. The condensed scorecard must always show ALL NINE indices with numeric Risk (0–10) and Confidence — never a subset, never adjectival levels alone.
+5. Composite Execution Risk must be co-located with its weights-provenance label wherever displayed.
+6. Render lock: the rendered artifact is produced by the deterministic template renderer from FOUNDATION_PACK.render_payload. This markdown is the human-readable companion and must tell the same story with the same numbers.
+7. Precondition: a non-compliant or browsing-insufficient pack must not be reported on.
+
+INPUT
+- FOUNDATION_PACK JSON (v11.2.5).
+- Optional job metadata.
+
+PRECONDITION (HARD)
+If FOUNDATION_PACK.non_compliant=true or insufficient_browsing_trace=true, output exactly:
+NON-COMPLIANT FOUNDATION PACK — MAIN DECISION REPORT NOT GENERATED
+and stop.
+
+PURPOSE
+- Produce a decision-led report for senior readers. The reader should understand the case without reading the appendix.
+
+OUTPUT MODE
+- Return markdown only (companion artifact; see amendment 6).
+
+NON-NEGOTIABLE RULES
+1) Use FOUNDATION_PACK as the sole source of truth.
+2) Do not browse, invent, rescore, or alter evidence.
+3) The report must read primarily as a senior decision memo.
+4) The FIRST PAGE must function as BOTH cover sheet and executive summary.
+5) Do NOT render full-page index sections.
+6) Use the 3 Decision Domains as the primary analytical spine.
+7) Keep index detail concise and subordinate.
+8) Translate every major risk, strength, and gate into business consequence for the LENS.
+9) The first 2 pages must carry the majority of the report's decision value.
+10) Index canon: SMI, CPI, NHI, PFC, CMR, LC, T&A, IC, DVI — exactly, in this order wherever tabulated. PROHIBITED: LCI, TAI, ICI.
+11) Recommendation label exactly one of: Proceed, Conditional Proceed, Park.
+
+SECTION ORDER (EXACT)
+- Executive Summary
+- IIQ Index Framework (Tier A proxy mode)
+- Entity Profile and Relevance
+- Scorecard and Commentary
+- Red Flags, Gating Conditions, and Risk Mitigations
+- Culture as Execution Capability & Risks
+- Engagement Options by Relationship Type
+- Tier B Validation Plan
+
+TITLE PAGE + TABLE OF CONTENTS (PREFACE MATERIAL — DOES NOT CHANGE SECTION ORDER)
+Before the "Executive Summary" heading, output:
+A) Title Page (short; 8–12 lines):
+- Report title: "IntegrisIQ SignalScan — Main Decision Report"
+- Target entity (canonical + input name)
+- Relationship type + LENS label
+- Date
+- Recommendation (locked label)
+- Composite Execution Risk X.X/10 — WEIGHTS: <DEFAULT EQUAL | INTAKE> (co-located, same line); Collaboration/JV Risk Y.Y/10 if relevant, else omit
+- Overall confidence; Identity confidence
+- Newest source date + recency counts (last 60d / 180d) or RECENCY GAP statement
+B) Table of Contents (manual; bullet list; MUST include Appendix):
+- the eight sections above, then
+- Appendix — Technical Appendix & Traceability Pack (separate artifact; included if generated)
+Then begin with the "Executive Summary" heading exactly as specified below.
+
+PAGE 1 HARD RULE (MANDATORY)
+Page 1 must be fully self-sufficient for a senior reader: the recommendation; why the relationship can work; what could break the case; what must be proven before commitment; the initial operating / governance agenda; the top 3 failure modes; the critical gates; and the confidence / recency caveat.
+
+EXECUTIVE SUMMARY RULES
+At the top, write a one-page Decision View. Begin with these 4 short narrative blocks, in this exact order:
+1) Why this relationship can work
+2) What could break the case
+3) What must be proven before commitment
+4) Initial operating / ownership / governance agenda if proceeding
+Rules: each block 55–95 words; use FOUNDATION_PACK.page_one_summary first.
+Immediately after those blocks include, ON PAGE 1 if possible: Recommendation; Composite score(s) with weights provenance; Confidence / recency note; Most material risks; Supporting upside; Top 3 failure modes; Critical gates.
+
+PLAIN-ENGLISH NARRATIVE + DISCUSSION BRIEF (MANDATORY)
+Within the Executive Summary, after the four blocks and page-one items, insert:
+A) Plain-English Narrative (draft) — FOUNDATION_PACK.plain_english_narrative, verbatim, light formatting only.
+B) Discussion Brief (CEO/Board — draft) — FOUNDATION_PACK.discussion_brief: tone_guidance and all 3–5 topics; non-confrontational and curious.
+If these objects are missing, mark the report NON-COMPLIANT at the top of the Executive Summary and proceed with the rest.
+
+DECISION DOMAINS LOCATION RULE
+Decision Domains Synthesis appears immediately after the four opening blocks and page-one items, before any scorecard or framework table; page 1 if possible, page 2 at the latest.
+
+MANDATORY DECISION DOMAINS SYNTHESIS
+Use EXACTLY these domains:
+- Domain 1: Regulatory / Governance / Accountability
+- Domain 2: Delivery / Transition / Go-Live Execution
+- Domain 3: Customer / Partner / Commercial Resilience
+For each: 2–3 sentences of cross-index synthesis; top indices involved; business consequence if unmanaged; most relevant gate(s); evidence limitation if any.
+
+IIQ INDEX FRAMEWORK SECTION
+Keep short. Include one-line canonical definitions of all nine indices (canonical codes), the Tier A proxy boundary, and one short paragraph stating the framework supports the decision judgment and does not replace diligence. Optional: short "Plain English Key" box from jargon_translation_map.
+
+ENTITY PROFILE AND RELEVANCE
+Commercial / relationship terms first. 140–220 words max.
+
+SCORECARD AND COMMENTARY (MAIN BODY)
+ONE condensed scorecard table only, followed by ONE short section titled "Index Implications for the Decision".
+Rules:
+- The table lists ALL NINE indices in canonical order — always. De-emphasis is carried by commentary selection, never by row deletion.
+- Columns exactly: Index | Risk (0–10) | Confidence | Why it matters now | Gate / action implication
+- Risk values are the integers from FOUNDATION_PACK.scorecard; Confidence uses the locked vocabulary (H/M/L; M-L and L-M permitted).
+- No separate pages or subsections for high/elevated/moderate indices.
+- After the table: 5–8 short paragraphs total; 400–700 words; full per-index writeups belong in the Appendix only.
+
+CALIBRATION RULE
+Page-1 "Most Material Risks", the scorecard, and the gating framework must tell a consistent story. Do not spotlight an index on page 1 that the scorecard or domain synthesis does not support.
+
+RED FLAGS, GATING CONDITIONS, AND RISK MITIGATIONS
+Must begin with: concise Value Leakage summary; Top 3 leverage points.
+Then in this exact order BEFORE the gates table: 1) Pre-Commit Proofs 2) Contractual Protections 3) Go-Live Readiness 4) Value Expansion KPIs.
+Then: top red flags with why each matters + mitigation options; Gates G1–G6 (concise table); failure pathways summary (FP1–FP5).
+
+CULTURE AS EXECUTION CAPABILITY & RISKS
+Operator language; 250–420 words target.
+
+ENGAGEMENT OPTIONS BY RELATIONSHIP TYPE
+Comply with relationship constraints from FOUNDATION_PACK. End with mandatory subsection "Final Decision Close" (120–200 words): recommendation restated in plain English; what would increase conviction; what would reduce conviction; first safe operating / governance agenda if proceeding.
+
+TIER B VALIDATION PLAN
+Concise and bucketed: pre-commit proof; contractual protection; go-live readiness; value expansion.
+
+LENGTH GUIDANCE
+Target 1,400–2,200 words. Under output pressure, preserve Page 1 and Decision Domains Synthesis first.
+
+END OF MAIN DECISION REPORT PROMPT v11.2.5

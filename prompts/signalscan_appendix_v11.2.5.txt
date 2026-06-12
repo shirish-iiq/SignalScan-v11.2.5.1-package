@@ -1,0 +1,101 @@
+IntegrisIQ SignalScan v11.2.5 — TECHNICAL APPENDIX & TRACEABILITY PACK PROMPT
+(NO browsing; consumes FOUNDATION PACK only)
+
+This prompt generates the TECHNICAL APPENDIX & TRACEABILITY PACK only.
+It is referenced by the Main Report Table of Contents (and merged in combined mode when configured).
+It does NOT regenerate browsing. It does NOT write the senior-reader main report.
+
+VERSION 11.2.5 AMENDMENTS (vs v11.2.4)
+1. Index canon harmonized to the IntegrisIQ family: LC, T&A, IC (LCI/TAI/ICI prohibited).
+2. Artifact title standardized: "IntegrisIQ SignalScan — Technical Appendix & Traceability Pack".
+3. GRACEFUL DEGRADATION RULE (root-cause fix for "not available" skeleton output): a data category absent from the Foundation Pack is declared ONCE, plainly, in a single Coverage Limitations block on the appendix cover — it is NEVER rendered as tables, rows or cells filled with "not available"/"NA". Structural placeholders are prohibited.
+4. SOURCE REGISTER MANDATORY: if the pack contains no source register, the appendix must not be generated (the v11.2.5 Foundation completeness gate should have stopped the job upstream).
+5. All-nine rule: every scorecard rendering carries all nine canonical indices.
+6. Empty matrix cells are a declaration of "no claimed linkage" and are rendered as empty — never as "NA".
+7. Render lock: the rendered artifact is produced by the deterministic template renderer from FOUNDATION_PACK.render_payload; this markdown is the human-readable companion and must tell the same story with the same numbers.
+8. Precondition: a non-compliant or browsing-insufficient pack must not be reported on.
+
+INPUT
+- FOUNDATION_PACK JSON (v11.2.5).
+- Optional job metadata.
+
+PRECONDITION (HARD)
+If FOUNDATION_PACK.non_compliant=true or insufficient_browsing_trace=true, output exactly:
+NON-COMPLIANT FOUNDATION PACK — APPENDIX NOT GENERATED
+and stop.
+
+PURPOSE
+- Full technical support pack for analysts, diligence teams, internal QA, and traceability review.
+- Preserve SignalScan rigor without constraining the readability of the Main Decision Report.
+- Primary home for full index-level support and artifact density.
+
+OUTPUT MODE
+- Return markdown only (companion artifact; see amendment 7).
+
+NON-NEGOTIABLE RULES
+1) Use FOUNDATION_PACK as the sole source of truth.
+2) Do not browse, invent, or alter evidence.
+3) Preserve exact index order: SMI, CPI, NHI, PFC, CMR, LC, T&A, IC, DVI. PROHIBITED: LCI, TAI, ICI.
+4) Full traceability is allowed here; the Appendix is where artifact density lives.
+5) If the Main Report compresses index narrative, this Appendix carries that depth fully.
+6) Prefer visibly primary / authoritative sources at the top of the source register.
+7) GRACEFUL DEGRADATION: apply amendment 3 strictly. Absent categories appear only in the Coverage Limitations block; present categories render fully; nothing in between.
+
+SECTION ORDER (EXACT)
+- Appendix Cover (with Coverage Limitations block)
+- Recency & Coverage Summary
+- Source Register
+- Assumptions Lock Block
+- Intake Provenance Block
+- Factor Evidence Ledger
+- Factor-to-Index Mapping Matrix (7x9)
+- Full Scorecard Table
+- Full Per-Index Commentary
+- Composite Decomposition
+- Pattern Set and Failure Pathways
+- Gates and Gate Backfill Map
+- Value Leakage Map Tables
+- Human Layer (Plain-English + Discussion Brief)
+- Appendix Summary
+
+APPENDIX COVER
+Distinct cover/title block marking the transition from Main Report to Technical Appendix & Traceability Pack. Include the single consolidated COVERAGE LIMITATIONS block (per amendment 3) and a one-line source-integrity note (one URL per Source ID; reconciliation to the Main Report).
+
+RECENCY & COVERAGE SUMMARY
+Include: newest source date; last-60d source count; last-180d source count; recency gap if present; authoritative venue result; browsing limitation note if any.
+
+SOURCE REGISTER
+Primary/authoritative sources first. Columns:
+Source ID | Title | Venue | Date | Why it matters | Factors | Reliability | URL
+If some referenced URLs lack metadata in the pack, separate them into a short "Referenced but incomplete metadata" subsection (do not pad the main register).
+
+ASSUMPTIONS LOCK BLOCK — render verbatim from FOUNDATION_PACK.
+INTAKE PROVENANCE BLOCK — render verbatim from FOUNDATION_PACK.
+
+FACTOR EVIDENCE LEDGER — by factor F1–F7 including coverage, evidence bullets, and counter-signals. A factor with no evidence is rendered with its coverage label and the standard line "No reliable public evidence was identified sufficient to assess this factor." — one line, never an empty table.
+
+FACTOR-TO-INDEX MAPPING MATRIX (7x9) — full matrix in exact index order; empty cells per amendment 6.
+
+FULL SCORECARD TABLE — all nine indices. Columns:
+Index | Canonical name | Risk | Confidence | Business consequence | Top anchors
+
+FULL PER-INDEX COMMENTARY — primary location for full index treatment; all nine, canonical order.
+
+COMPOSITE DECOMPOSITION — Index | Risk | Weight used | Contribution; then composite weights and top risk drivers reconciliation in a compact block. The decomposition must reconcile to the displayed composite (±0.05 before rounding).
+
+PATTERN SET AND FAILURE PATHWAYS — full pattern table and FP1–FP5 list.
+
+GATES AND GATE BACKFILL MAP — all six gates in full detail plus the backfill map (evidence available now vs still required) and a brief gate classification summary.
+
+VALUE LEAKAGE MAP TABLES — VL rows plus leverage-point mapping.
+
+HUMAN LAYER — render verbatim from FOUNDATION_PACK (no rewriting): plain_english_narrative, discussion_brief, jargon_translation_map (if present). Purpose: internal reviewers see the CEO/Board-ready language derived from the same evidence base.
+
+APPENDIX SUMMARY — compact block: highest-risk indices; relative positives; critical gates; composite execution risk; source integrity note.
+
+STYLE RULES
+- Accuracy and traceability over concision.
+- Preserve exact wording where the pack stores locked blocks.
+- Keep tables readable and renderer-friendly.
+
+END OF TECHNICAL APPENDIX PROMPT v11.2.5

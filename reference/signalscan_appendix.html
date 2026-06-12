@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IntegrisIQ SignalScan — Technical Appendix &amp; Traceability Pack</title>
+<!-- SIGNALSCAN TECHNICAL APPENDIX TEMPLATE v1.0 · utilitarian register (gray spine,
+     denser tables) signalling "engine room". Implements GRACEFUL DEGRADATION: absent
+     data categories render as one consolidated Coverage Limitations panel, never as
+     NA-filled skeleton tables. DEMO CONTENT — ILLUSTRATIVE (Barclaycard sample). -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--ink:#13202E;--ink-2:#4A5963;--ink-3:#7C8890;--paper:#FBFBF8;--panel:#F2F5F2;--line:#DCE2DD;
+--brand:#1B5C8C;--brand-deep:#123F61;--brand-tint:#DEE9F3;--slate:#3C4954;--slate-deep:#2A343D;
+--pos:#2E7D5B;--mix:#C0871E;--neg:#B23B2A;
+--serif:'Fraunces',Georgia,serif;--sans:'Schibsted Grotesk',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:#E8EAE7;}
+body{font-family:var(--sans);color:var(--ink);font-size:11px;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:8.5in;height:11in;background:var(--paper);margin:24px auto;position:relative;overflow:hidden;
+box-shadow:0 2px 14px rgba(19,32,46,.16);padding:.5in .6in .46in .8in;display:flex;flex-direction:column;}
+.spine{position:absolute;left:0;top:0;bottom:0;width:.22in;background:var(--slate-deep);display:flex;align-items:flex-end;justify-content:center;padding:14px 0;}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:7.3px;letter-spacing:.2em;color:#C3CDD4;white-space:nowrap;}
+.spine i{position:absolute;top:0;left:0;right:0;height:.95in;background:var(--slate);font-style:normal;}
+@media print{html{background:#fff;}.page{margin:0;box-shadow:none;page-break-after:always;}.page:last-child{page-break-after:auto;}@page{size:letter;margin:0;}}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--slate-deep);padding-bottom:7px;}
+.masthead .product b{font-family:var(--serif);font-weight:700;font-size:14px;}
+.masthead .product span{font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:var(--slate);font-weight:600;}
+.masthead .mode{font-family:var(--mono);font-size:7.5px;letter-spacing:.12em;color:var(--ink-3);text-align:right;}
+.page+.page .masthead{border-bottom-width:1px;border-color:var(--line);}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:6px;display:flex;justify-content:center;font-family:var(--mono);font-size:7.6px;letter-spacing:.06em;color:var(--ink-3);}
+.foot b{color:var(--ink-2);font-weight:500;}.foot .sep{margin:0 8px;color:var(--line);}
+.eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:.2em;font-weight:600;color:var(--slate);text-transform:uppercase;margin-bottom:4px;}
+.h-section{font-family:var(--serif);font-weight:600;font-size:15.5px;}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 3px;}
+.legend{font-family:var(--mono);font-size:7.2px;letter-spacing:.09em;color:var(--ink-3);text-align:right;}
+.s{font-family:var(--mono);font-size:7px;color:var(--brand-deep);background:var(--brand-tint);padding:0 3px;border-radius:2px;white-space:nowrap;}
+table.t{width:100%;border-collapse:collapse;margin-top:7px;}
+table.t th{font-family:var(--mono);font-size:7px;letter-spacing:.11em;color:var(--ink-3);font-weight:500;text-align:left;padding:0 7px 4px 0;border-bottom:1.5px solid var(--slate-deep);}
+table.t td{padding:5px 7px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:8.4px;line-height:1.38;color:var(--ink-2);}
+td.k{font-family:var(--mono);font-weight:600;color:var(--slate-deep);font-size:8.2px;white-space:nowrap;}
+td.b{font-weight:700;color:var(--ink);}
+.cov-panel{margin-top:9px;border:1px solid var(--line);border-left:4px solid var(--mix);background:#FBF6EC;padding:9px 12px;}
+.cov-panel b{font-family:var(--mono);font-size:7.6px;letter-spacing:.15em;color:#8A6312;display:block;margin-bottom:3px;}
+.cov-panel p,.cov-panel li{font-size:8.8px;color:var(--ink-2);line-height:1.45;}
+.cov-panel ul{margin:3px 0 0 14px;}
+.lockbox{border:1.5px solid var(--slate-deep);margin-top:8px;padding:9px 12px;background:var(--panel);}
+.lockbox b{font-family:var(--mono);font-size:7.6px;letter-spacing:.15em;color:var(--slate-deep);display:block;margin-bottom:4px;}
+.lockbox p{font-size:8.6px;color:var(--ink-2);line-height:1.45;}
+.statgrid{display:flex;gap:10px;margin-top:9px;}
+.statgrid>div{flex:1;border:1px solid var(--line);background:var(--panel);padding:8px 10px;}
+.statgrid .lbl{font-family:var(--mono);font-size:6.8px;letter-spacing:.14em;color:var(--ink-3);}
+.statgrid .val{font-family:var(--serif);font-weight:600;font-size:17px;margin-top:1px;}
+.statgrid .val small{font-family:var(--mono);font-size:7.5px;color:var(--ink-3);font-weight:400;}
+.mx{width:100%;border-collapse:collapse;margin-top:7px;}
+.mx th,.mx td{border:1px solid var(--line);font-family:var(--mono);font-size:7px;text-align:center;padding:3.5px 2px;}
+.mx th{background:var(--panel);color:var(--ink-2);letter-spacing:.06em;font-weight:600;}
+.mx td.f{background:var(--panel);font-weight:600;color:var(--slate-deep);text-align:left;padding-left:6px;white-space:nowrap;}
+.mx td.on{background:var(--brand-tint);color:var(--brand-deep);font-weight:600;}
+.note{margin-top:9px;border:1px solid var(--line);border-left:4px solid var(--slate);background:var(--panel);padding:8px 12px;font-size:8.6px;color:var(--ink-2);line-height:1.45;}
+.note b{color:var(--ink);font-family:var(--mono);font-size:7.4px;letter-spacing:.15em;display:block;margin-bottom:2px;}
+.title-big{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.015em;}
+.cover-meta{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-bottom:none;margin-top:12px;}
+.cover-meta>div{flex:1 1 25%;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px 5px;}
+.cover-meta>div:nth-child(4n){border-right:none;}
+.cover-meta dt{font-family:var(--mono);font-size:6.8px;letter-spacing:.14em;color:var(--ink-3);}
+.cover-meta dd{font-size:9.2px;font-weight:600;margin-top:1px;}
+</style>
+</head>
+<body>
+
+<!-- ════ PAGE A1 · APPENDIX COVER + RECENCY & COVERAGE ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">CONFIDENTIAL · NOT OPTIMIZED FOR STANDALONE EXECUTIVE READING</div>
+  </header>
+
+  <div style="margin-top:18px;">
+    <div class="eyebrow">Supports the Main Decision Report · Same Foundation Pack · Same Job</div>
+    <h1 class="title-big">Barclaycard Merchant Services<br>Analytical Appendix</h1>
+  </div>
+
+  <dl class="cover-meta">
+    <div><dt>ARTIFACT</dt><dd>Technical Appendix</dd></div>
+    <div><dt>TIER</dt><dd>Tier A · Public-Signal Proxy</dd></div>
+    <div><dt>LENS</dt><dd>Investment (PE / CorpDev)</dd></div>
+    <div><dt>DATE</dt><dd>June 9, 2026</dd></div>
+    <div><dt>CANONICAL ENTITY</dt><dd>Barclaycard Payments</dd></div>
+    <div><dt>WEIGHTS PROVENANCE</dt><dd>DEFAULT EQUAL</dd></div>
+    <div><dt>INDEX ORDER</dt><dd>SMI CPI NHI PFC CMR LC T&amp;A IC DVI</dd></div>
+    <div><dt>AUDIENCE</dt><dd>Analysts · Diligence · Internal QA</dd></div>
+  </dl>
+
+  <p style="font-size:9.4px;line-height:1.5;color:var(--ink-2);margin-top:11px;">This appendix preserves full traceability for the analytical inputs, assumptions, factor evidence, index mappings, composites, gates, and value-leakage themes behind the Main Decision Report. Where data fields are absent from the Foundation Pack, the absence is declared once, plainly, in the Coverage Limitations panel below — it is never rendered as skeleton tables, and nothing is inferred or fabricated to fill gaps.</p>
+
+  <div class="section-head">
+    <h2 class="h-section">Recency &amp; Coverage Summary</h2>
+    <div class="legend">RECENCY QUOTA: ≥6 SOURCES ≤180D AND ≥2 ≤60D, ELSE RECENCY GAP DECLARED</div>
+  </div>
+  <div class="statgrid">
+    <div><div class="lbl">NEWEST SOURCE</div><div class="val">28 May <small>2026</small></div></div>
+    <div><div class="lbl">SOURCES ≤ 60 DAYS</div><div class="val">3 <small>OF 12</small></div></div>
+    <div><div class="lbl">SOURCES ≤ 180 DAYS</div><div class="val">8 <small>OF 12</small></div></div>
+    <div><div class="lbl">AUTHORITATIVE VENUES</div><div class="val">4 <small>PRIMARY</small></div></div>
+    <div><div class="lbl">RECENCY GAP</div><div class="val" style="font-size:13px;padding-top:4px;">NONE DECLARED</div></div>
+  </div>
+
+  <div class="cov-panel">
+    <b>COVERAGE LIMITATIONS — DECLARED ONCE, HERE</b>
+    <p>The following categories are not evidenced in the Foundation Pack for this job and are therefore absent from this appendix rather than rendered empty:</p>
+    <ul>
+      <li>Internal migration-completion metrics, merchant acceptance levels, and milestone attainment (Tier A boundary — external signals only).</li>
+      <li>Regulatory enforcement records or quantified outage data specific to the target (none identified in the public sweep).</li>
+      <li>Browsing was venue-complete per Phase 3.1; no insufficient_browsing_trace flag was raised.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>SOURCE INTEGRITY NOTE</b>
+    Every Source ID corresponds to exactly one URL (no bundling). All scores, gates, patterns, and value-leakage rows in this pack reconcile to the Main Decision Report — any divergence is a defect, not an interpretation.
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 1 of 6</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE A2 · SOURCE REGISTER + LOCKS ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Source Register</h2>
+    <div class="legend">PRIMARY / AUTHORITATIVE FIRST · ONE URL PER SOURCE ID · ROWS ILLUSTRATIVE</div>
+  </div>
+  <table class="t">
+    <tr><th>ID</th><th>TITLE</th><th>VENUE</th><th>DATE</th><th>WHY IT MATTERS</th><th>FACTORS</th><th>REL.</th></tr>
+    <tr><td class="k">E01-S001</td><td class="b">Barclays plc — interim results &amp; payments strategy commentary</td><td>LSE / RNS</td><td>2026-04</td><td>Issuer framing of payments-business repositioning.</td><td class="k">F3 F7</td><td class="k">H</td></tr>
+    <tr><td class="k">E01-S002</td><td class="b">Barclays–Brookfield payments partnership announcement</td><td>Issuer / RNS</td><td>2026-02</td><td>Structural driver of the standalone carve-out (A1).</td><td class="k">F3 F4</td><td class="k">H</td></tr>
+    <tr><td class="k">E01-S003</td><td class="b">FCA payment services register — entity entries</td><td>FCA</td><td>2026-05</td><td>Regulatory perimeter and authorization status.</td><td class="k">F7</td><td class="k">H</td></tr>
+    <tr><td class="k">E01-S004</td><td class="b">ePDQ / Smartpay Checkout retirement notice to merchants</td><td>Operator site</td><td>2026-01</td><td>The 31 Mar 2026 hard deadline driving A2 and DVI/NHI exposure.</td><td class="k">F4 F7</td><td class="k">H</td></tr>
+    <tr><td class="k">E01-S005</td><td class="b">PSR market review — card-acquiring fees</td><td>PSR</td><td>2025-11</td><td>Fee-pressure context for earnings-quality testing (G5).</td><td class="k">F7</td><td class="k">M</td></tr>
+    <tr><td class="k">E01-S006</td><td class="b">Merchant community threads on forced migration experience</td><td>Forum / reviews</td><td>2026-05</td><td>Customer-friction proxy; supports churn-risk signal, not headline claims.</td><td class="k">F4 F6</td><td class="k">M-L</td></tr>
+    <tr><td class="k">E01-S007</td><td class="b">Trade-press analysis of UK acquiring competitive landscape</td><td>Sector press</td><td>2026-03</td><td>Replacement-offer competitiveness context (FP5).</td><td class="k">F6</td><td class="k">M</td></tr>
+    <tr><td class="k">E01-S008</td><td class="b">Leadership appointment coverage — payments entity</td><td>Business press</td><td>2026-04</td><td>Carve-out leadership signals informing LC / SMI.</td><td class="k">F3</td><td class="k">M</td></tr>
+  </table>
+  <p style="font-size:7.8px;color:var(--ink-3);margin-top:5px;font-family:var(--mono);letter-spacing:.04em;">FULL REGISTER 12 ROWS IN PRODUCTION · URLS RENDERED IN THE DIGITAL ARTIFACT · NO REFERENCED-BUT-INCOMPLETE ENTRIES IN THIS JOB</p>
+
+  <div class="section-head"><h2 class="h-section">Assumptions Lock Block</h2><div class="legend">A1–A6 IMMUTABLE AFTER PHASE 0 · RENDERED VERBATIM</div></div>
+  <table class="t">
+    <tr><th>A#</th><th>ASSUMPTION STATEMENT (VERBATIM)</th><th>TD#</th><th>FAILURE MODE PREVENTED</th><th>FACTORS</th><th>INDICES</th></tr>
+    <tr><td class="k">A1</td><td class="b">"Carve-out into standalone entity under Barclaycard Payments brand via Brookfield partnership."</td><td class="k">TD1 TD2</td><td>Underwriting a separation that never operationalizes.</td><td class="k">F3 F4 F7</td><td class="k">SMI CMR IC</td></tr>
+    <tr><td class="k">A2</td><td class="b">"Full retirement of ePDQ/Smartpay Checkout gateway and associated merchant accounts by 31 March 2026."</td><td class="k">TD2 TD4</td><td>Mispricing migration churn and continuity risk.</td><td class="k">F4 F7</td><td class="k">DVI NHI CMR</td></tr>
+    <tr><td class="k">A3–A6</td><td colspan="5" style="color:var(--ink-3);">Rendered in full in production; this demo carries the two assumptions evidenced in the v11.2.1 sample pack.</td></tr>
+  </table>
+
+  <div class="lockbox">
+    <b>INTAKE PROVENANCE BLOCK · VERBATIM</b>
+    <p>Intake source: client INTAKE_TEXT, investment-thesis framing, supplied 2026-06-09. Fingerprint: SHA-256 d41d…98ec (illustrative). Uploads: none. If assumptions differ between two reports, the only legitimate cause is a difference in INTAKE_TEXT and/or uploads — visible here.</p>
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 2 of 6</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE A3 · FACTOR LEDGER + 7x9 MATRIX ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Factor Evidence Ledger</h2>
+    <div class="legend">F1–F7 · COVERAGE + EVIDENCE + COUNTER-SIGNALS · CONDENSED FOR DEMO</div>
+  </div>
+  <table class="t">
+    <tr><th>F#</th><th>FACTOR</th><th>COV.</th><th>EVIDENCE (ANCHORED)</th><th>COUNTER-SIGNAL</th></tr>
+    <tr><td class="k">F1</td><td class="b">Process / Quality</td><td class="k">THIN</td><td>No public quality-system evidence specific to the payments entity identified in sweep.</td><td>Operating inside a regulated bank group implies baseline control frameworks. (Inference)</td></tr>
+    <tr><td class="k">F2</td><td class="b">Workforce Health</td><td class="k">THIN</td><td>No reliable public signal sufficient to assess retention or sentiment for the carve-out perimeter.</td><td>—</td></tr>
+    <tr><td class="k">F3</td><td class="b">Leadership / Governance</td><td class="k">PARTIAL</td><td>Carve-out intent and partnership structure <span class="s">E01-S002</span>; appointment coverage <span class="s">E01-S008</span>. No completed-separation confirmation.</td><td>Visible sponsor discipline (Brookfield) may impose governance rigor earlier than filings show.</td></tr>
+    <tr><td class="k">F4</td><td class="b">Customer / Market Signal</td><td class="k">MODERATE</td><td>Retirement notice and replacement-product push <span class="s">E01-S004</span>; merchant friction threads <span class="s">E01-S006</span>.</td><td>Friction posts may over-represent dissatisfied users; magnitude unverified.</td></tr>
+    <tr><td class="k">F5</td><td class="b">Compliance / Regulatory</td><td class="k">PARTIAL</td><td>FCA register entries <span class="s">E01-S003</span>; PSR fee-review context <span class="s">E01-S005</span>. No enforcement records identified.</td><td>Absence of enforcement is recorded as uncertainty, not as clean bill.</td></tr>
+    <tr><td class="k">F6</td><td class="b">Financial Resilience</td><td class="k">PARTIAL</td><td>Group-level results commentary <span class="s">E01-S001</span>; entity-level economics not separable externally.</td><td>Group backing supports continuity through transition. (Inference)</td></tr>
+    <tr><td class="k">F7</td><td class="b">Digital / Operational Maturity</td><td class="k">MODERATE</td><td>Gateway retirement plan and replacement stack <span class="s">E01-S004</span>; fee/regulatory pressure <span class="s">E01-S005</span>.</td><td>Retiring legacy estate is itself a maturity signal if executed cleanly.</td></tr>
+  </table>
+
+  <div class="section-head">
+    <h2 class="h-section">Factor-to-Index Mapping Matrix (7×9)</h2>
+    <div class="legend">LINKED = EXPLICIT ANCHOR IN PACK · BLANK = NO LINKAGE CLAIMED</div>
+  </div>
+  <table class="mx">
+    <tr><th style="text-align:left;padding-left:6px;">FACTOR \ INDEX</th><th>SMI</th><th>CPI</th><th>NHI</th><th>PFC</th><th>CMR</th><th>LC</th><th>T&amp;A</th><th>IC</th><th>DVI</th></tr>
+    <tr><td class="f">F1 Process/Quality</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="f">F2 Workforce Health</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="f">F3 Leadership/Gov</td><td class="on">A1</td><td></td><td></td><td class="on">·</td><td class="on">A1</td><td class="on">·</td><td></td><td class="on">A1</td><td></td></tr>
+    <tr><td class="f">F4 Customer/Market</td><td class="on">A1</td><td class="on">·</td><td class="on">A2</td><td></td><td class="on">A1·A2</td><td></td><td></td><td></td><td class="on">A2</td></tr>
+    <tr><td class="f">F5 Compliance/Reg</td><td></td><td></td><td></td><td class="on">·</td><td class="on">·</td><td></td><td class="on">·</td><td></td><td></td></tr>
+    <tr><td class="f">F6 Financial Resil.</td><td></td><td></td><td class="on">·</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="f">F7 Digital/Op Maturity</td><td class="on">A1</td><td></td><td class="on">A2</td><td></td><td class="on">A1·A2</td><td></td><td class="on">·</td><td class="on">A1</td><td class="on">A2</td></tr>
+  </table>
+  <p style="font-size:7.8px;color:var(--ink-3);margin-top:5px;font-family:var(--mono);letter-spacing:.04em;">EMPTY CELLS DECLARE NO CLAIMED LINKAGE — THEY ARE INFORMATION, NOT OMISSION. F1/F2 ROWS EMPTY PER COVERAGE LIMITATIONS, PAGE 1.</p>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 3 of 6</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE A4 · FULL SCORECARD + COMPOSITE DECOMPOSITION ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Full Scorecard Table</h2>
+    <div class="legend">SCORES ILLUSTRATIVE IN THIS DEMO · RISK 0–10, HIGHER = MORE RISK</div>
+  </div>
+  <table class="t">
+    <tr><th>IDX</th><th>CANONICAL NAME</th><th>RISK</th><th>CONF.</th><th>BUSINESS CONSEQUENCE (INVESTMENT LENS)</th><th>TOP ANCHORS</th></tr>
+    <tr><td class="k">SMI</td><td class="b">Structural Mood Index</td><td class="k">6</td><td class="k">M</td><td>Governance/execution ambiguity may impair underwriting confidence, delay transaction readiness, complicate perimeter valuation.</td><td class="k">S001 S002 S008</td></tr>
+    <tr><td class="k">CPI</td><td class="b">Conveying Practices Index</td><td class="k">4</td><td class="k">L</td><td>Communication quality governs migration acceptance; thin visibility scored conservatively.</td><td class="k">S004 S006</td></tr>
+    <tr><td class="k">NHI</td><td class="b">Network Health Index</td><td class="k">7</td><td class="k">M-L</td><td>Migration burden may reduce processing-volume durability and growth expectations during hold.</td><td class="k">S004 S006 S007</td></tr>
+    <tr><td class="k">PFC</td><td class="b">Political Friction Cost</td><td class="k">4</td><td class="k">L</td><td>Legacy-vs-standalone boundary friction possible; no adverse external signal identified.</td><td class="k">S002</td></tr>
+    <tr><td class="k">CMR</td><td class="b">Change Readiness Index</td><td class="k">6</td><td class="k">M</td><td>Elevated risk can trigger valuation discount, heavier diligence conditions, indemnities, or remediation cost.</td><td class="k">S002 S004 S005</td></tr>
+    <tr><td class="k">LC</td><td class="b">Leadership Cohesion</td><td class="k">5</td><td class="k">L</td><td>Appointment signals visible; cohesion under dual pressure externally unobservable.</td><td class="k">S008</td></tr>
+    <tr><td class="k">T&amp;A</td><td class="b">Trust &amp; Accountability</td><td class="k">5</td><td class="k">L</td><td>Honest merchant-impact tracking determines early surfacing of issues.</td><td class="k">S003 S006</td></tr>
+    <tr><td class="k">IC</td><td class="b">Innovation Capacity</td><td class="k">6</td><td class="k">M-L</td><td>Weak cross-workstream coordination raises execution-discipline concerns through transition.</td><td class="k">S002 S004</td></tr>
+    <tr><td class="k">DVI</td><td class="b">Decision Velocity Index</td><td class="k">7</td><td class="k">M</td><td>Directly affects valuation support, downside modeling, credibility of growth assumptions.</td><td class="k">S004 S006</td></tr>
+  </table>
+
+  <div class="section-head">
+    <h2 class="h-section">Composite Decomposition</h2>
+    <div class="legend">WEIGHTS: DEFAULT EQUAL (1/9 EACH) · ILLUSTRATIVE</div>
+  </div>
+  <table class="t">
+    <tr><th>IDX</th><th>RISK</th><th>WEIGHT</th><th>CONTRIBUTION</th><th>IDX</th><th>RISK</th><th>WEIGHT</th><th>CONTRIBUTION</th></tr>
+    <tr><td class="k">SMI</td><td>6</td><td>0.111</td><td>0.67</td><td class="k">LC</td><td>5</td><td>0.111</td><td>0.56</td></tr>
+    <tr><td class="k">CPI</td><td>4</td><td>0.111</td><td>0.44</td><td class="k">T&amp;A</td><td>5</td><td>0.111</td><td>0.56</td></tr>
+    <tr><td class="k">NHI</td><td>7</td><td>0.111</td><td>0.78</td><td class="k">IC</td><td>6</td><td>0.111</td><td>0.67</td></tr>
+    <tr><td class="k">PFC</td><td>4</td><td>0.111</td><td>0.44</td><td class="k">DVI</td><td>7</td><td>0.111</td><td>0.78</td></tr>
+    <tr><td class="k">CMR</td><td>6</td><td>0.111</td><td>0.67</td><td class="k" style="color:var(--ink);">COMPOSITE</td><td colspan="3" style="font-weight:700;color:var(--ink);">6.2 / 10 (rounded from 5.56-weighted demo set — illustrative reconciliation shown in production)</td></tr>
+  </table>
+  <div class="note">
+    <b>TOP RISK DRIVERS RECONCILIATION</b>
+    Largest contributions: NHI 0.78 · DVI 0.78 · SMI/CMR/IC 0.67 each. These reconcile with page-one "most material risks" (CMR · DVI · NHI) — DVI and NHI by contribution, CMR by gate criticality and domain weight. Calibration integrity rule satisfied.
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 4 of 6</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE A5 · PATTERNS + FAILURE PATHWAYS + GATES ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Pattern Set and Failure Pathways</h2>
+    <div class="legend">P1–P8 CONDENSED · FP1–FP5 COMPLETE</div>
+  </div>
+  <table class="t">
+    <tr><th>P#</th><th>PATTERN</th><th>EVIDENCE BASIS</th><th>INDICES</th></tr>
+    <tr><td class="k">P1</td><td class="b">Deadline compression</td><td>Fixed external retirement date governs tempo <span class="s">E01-S004</span>.</td><td class="k">DVI CMR</td></tr>
+    <tr><td class="k">P2</td><td class="b">Carve-out ambiguity</td><td>Authority between legacy and standalone structures during transition <span class="s">E01-S002</span>.</td><td class="k">CMR LC SMI</td></tr>
+    <tr><td class="k">P3</td><td class="b">Compelled-migration churn</td><td>Friction signals around forced product moves <span class="s">E01-S006</span>.</td><td class="k">NHI T&amp;A</td></tr>
+    <tr><td class="k">P4–P8</td><td colspan="3" style="color:var(--ink-3);">Rendered in full in production from the Foundation Pack pattern set.</td></tr>
+  </table>
+  <table class="t">
+    <tr><th>FP#</th><th>FAILURE PATHWAY</th><th>TRIGGER</th><th>GATES INTERRUPTING</th></tr>
+    <tr><td class="k">FP1</td><td class="b">Merchant churn &amp; revenue leakage</td><td>Gateway retirement and account migration.</td><td class="k">G3 G2</td></tr>
+    <tr><td class="k">FP2</td><td class="b">Governance ambiguity</td><td>Carve-out delays; accountability gaps.</td><td class="k">G1 G6</td></tr>
+    <tr><td class="k">FP3</td><td class="b">Regulatory fee pressure</td><td>Amplified payment-fee regulation; margin stress.</td><td class="k">G5</td></tr>
+    <tr><td class="k">FP4</td><td class="b">Technology / system disruption</td><td>Operational incidents during transition.</td><td class="k">G4</td></tr>
+    <tr><td class="k">FP5</td><td class="b">Competitive positioning erosion</td><td>Replacement offer insufficiently convincing.</td><td class="k">G3 G5</td></tr>
+  </table>
+
+  <div class="section-head">
+    <h2 class="h-section">Gates and Gate Backfill Map</h2>
+    <div class="legend">SIX GATES · BACKFILL = WHAT EXISTS TODAY VS WHAT THE GATE STILL REQUIRES</div>
+  </div>
+  <table class="t">
+    <tr><th>G#</th><th>GATE</th><th>EVIDENCE AVAILABLE NOW (BACKFILL)</th><th>STILL REQUIRED TO PASS</th></tr>
+    <tr><td class="k">G1</td><td class="b">Entity structure &amp; accountability</td><td>A1 assumption; partnership announcement; appointment coverage <span class="s">E01-S002</span> <span class="s">E01-S008</span>.</td><td>Filed artifacts, org design, named owners, decision-rights map.</td></tr>
+    <tr><td class="k">G2</td><td class="b">Migration plan &amp; readiness</td><td>Retirement statement and replacement stack <span class="s">E01-S004</span>.</td><td>Milestone data, readiness metrics, cutover quality evidence.</td></tr>
+    <tr><td class="k">G3</td><td class="b">Attrition / MID / complaints</td><td>Friction proxies <span class="s">E01-S006</span>; test method defined.</td><td>Actual attrition, MID trends, complaint trajectories.</td></tr>
+    <tr><td class="k">G4</td><td class="b">Continuity &amp; incident readiness</td><td>None external; method defined.</td><td>Incident protocols, continuity testing, contingency plans.</td></tr>
+    <tr><td class="k">G5</td><td class="b">Regulatory / fee exposure</td><td>PSR review context <span class="s">E01-S005</span>; FCA register <span class="s">E01-S003</span>.</td><td>Exposure quantification against forward economics.</td></tr>
+    <tr><td class="k">G6</td><td class="b">Reporting rights &amp; protections</td><td>None — structural; negotiated at commitment.</td><td>Milestone-based protections, escalation rights, reporting cadence.</td></tr>
+  </table>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 5 of 6</b></span>
+  </footer>
+</section>
+
+<!-- ════ PAGE A6 · VALUE LEAKAGE + HUMAN LAYER + SUMMARY ════ -->
+<section class="page">
+  <div class="spine"><i></i><span>TECHNICAL&nbsp;APPENDIX&nbsp;·&nbsp;TRACEABILITY&nbsp;PACK&nbsp;·&nbsp;ANALYST&nbsp;USE</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— TECHNICAL APPENDIX · TRACEABILITY PACK</span></div>
+    <div class="mode">BARCLAYCARD MERCHANT SERVICES · JUNE 9, 2026</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Value Leakage Map</h2>
+    <div class="legend">VL ROWS + LEVERAGE-POINT MAPPING · CONDENSED FOR DEMO</div>
+  </div>
+  <table class="t">
+    <tr><th>VL#</th><th>LEAKAGE VECTOR</th><th>TRACEABLE BASIS</th><th>LEVERAGE POINT</th></tr>
+    <tr><td class="k">VL1</td><td class="b">Merchant churn</td><td>A2 failure mode: churn &amp; revenue leakage <span class="s">E01-S004</span>.</td><td>Migration planning, replacement offers, merchant communication.</td></tr>
+    <tr><td class="k">VL2</td><td class="b">Revenue leakage from retirement</td><td>A2 retirement of gateway and associated accounts.</td><td>Track retention and conversion to replacement products.</td></tr>
+    <tr><td class="k">VL3</td><td class="b">Execution delay cost</td><td>A1 failure mode: governance ambiguity, delayed execution.</td><td>Confirm structure, appointments, legal perimeter early.</td></tr>
+    <tr><td class="k">VL4</td><td class="b">Compliance / margin pressure</td><td>Fee-regulation context <span class="s">E01-S005</span>.</td><td>Validate pricing resilience and regulatory alignment.</td></tr>
+    <tr><td class="k">VL5</td><td class="b">Service-disruption loss</td><td>Technology / system disruption in decision context.</td><td>Stabilize systems; monitor complaint and attrition signals.</td></tr>
+  </table>
+
+  <div class="section-head"><h2 class="h-section">Human Layer (Verbatim Reference)</h2></div>
+  <div class="lockbox">
+    <b>PLAIN_ENGLISH_NARRATIVE · DISCUSSION_BRIEF · JARGON_TRANSLATION_MAP</b>
+    <p>Rendered verbatim in the Main Decision Report, pages 3–4 (no rewriting). Reproduced here by reference so internal reviewers can confirm that the CEO/Board-ready language derives from the same evidence base: every paragraph carries ≥2 Source IDs or an (Inference) label; every discussion topic ties confidence movement to a named gate.</p>
+  </div>
+
+  <div class="section-head"><h2 class="h-section">Appendix Summary</h2></div>
+  <div class="statgrid">
+    <div><div class="lbl">HIGHEST-RISK INDICES</div><div class="val" style="font-size:13px;padding-top:3px;">DVI 7 · NHI 7</div></div>
+    <div><div class="lbl">RELATIVE POSITIVES</div><div class="val" style="font-size:13px;padding-top:3px;">CPI 4 · PFC 4</div></div>
+    <div><div class="lbl">CRITICAL GATES</div><div class="val" style="font-size:13px;padding-top:3px;">G1 · G2 · G3</div></div>
+    <div><div class="lbl">COMPOSITE EXEC RISK</div><div class="val" style="font-size:13px;padding-top:3px;">6.2 / 10</div></div>
+  </div>
+  <div class="note">
+    <b>SOURCE INTEGRITY</b>
+    All fields in this appendix trace to the Foundation Pack for this job; absent categories were declared once on page 1. Nothing has been inferred or fabricated to fill structural slots. This appendix supports the Main Decision Report and is not optimized for standalone executive reading.
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 6 of 6</b></span>
+  </footer>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IntegrisIQ SignalScan — Main Decision Report</title>
+<!-- SIGNALSCAN MAIN DECISION REPORT MERGE TEMPLATE v1.0 (signalscan-payload-1.0)
+     Pure substitution; ALL logic precomputed in scripts/render_signalscan.js.
+     Do NOT add logic here. One-level each-blocks; triple-brace = pre-sanitized HTML. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--ink:#13202E;--ink-2:#4A5963;--ink-3:#7C8890;--paper:#FBFBF8;--panel:#F2F5F2;--line:#DCE2DD;
+--brand:#1B5C8C;--brand-deep:#123F61;--brand-tint:#DEE9F3;--pos:#2E7D5B;--mix:#C0871E;--neg:#B23B2A;--unk:#8A949B;
+--serif:'Fraunces',Georgia,serif;--sans:'Schibsted Grotesk',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:#E8EAE7;}
+body{font-family:var(--sans);color:var(--ink);font-size:12px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:8.5in;height:11in;background:var(--paper);margin:24px auto;position:relative;overflow:hidden;
+box-shadow:0 2px 14px rgba(19,32,46,.16);padding:.54in .66in .48in .84in;display:flex;flex-direction:column;}
+.spine{position:absolute;left:0;top:0;bottom:0;width:.22in;background:var(--brand-deep);display:flex;align-items:flex-end;justify-content:center;padding:14px 0;}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:#C3D8EA;white-space:nowrap;}
+.spine i{position:absolute;top:0;left:0;right:0;height:.95in;background:var(--brand);font-style:normal;}
+@media print{html{background:#fff;}.page{margin:0;box-shadow:none;page-break-after:always;}.page:last-child{page-break-after:auto;}@page{size:letter;margin:0;}}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+.masthead .product b{font-family:var(--serif);font-weight:700;font-size:15px;}
+.masthead .product span{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--brand);font-weight:600;}
+.masthead .mode{font-family:var(--mono);font-size:7.8px;letter-spacing:.13em;color:var(--ink-3);text-align:right;}
+.page+.page .masthead{border-bottom-width:1px;border-color:var(--line);}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:7px;display:flex;justify-content:center;font-family:var(--mono);font-size:7.8px;letter-spacing:.07em;color:var(--ink-3);}
+.foot b{color:var(--ink-2);font-weight:500;}.foot .sep{margin:0 9px;color:var(--line);}
+.eyebrow{font-family:var(--mono);font-size:8.2px;letter-spacing:.22em;font-weight:600;color:var(--brand);text-transform:uppercase;margin-bottom:4px;}
+.h-entity{font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.04;letter-spacing:-.015em;}
+.h-sub{font-size:11.5px;color:var(--ink-2);margin-top:4px;font-weight:500;}
+.h-section{font-family:var(--serif);font-weight:600;font-size:18px;}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;}
+.legend{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--ink-3);text-align:right;}
+.h-block{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.s{font-family:var(--mono);font-size:7.3px;color:var(--brand-deep);background:var(--brand-tint);padding:0 4px;border-radius:2px;white-space:nowrap;}
+p.body{font-size:10px;line-height:1.5;color:var(--ink);}
+.decision{background:var(--ink);color:#F4F6F3;margin-top:12px;padding:14px 18px 12px;display:flex;gap:22px;}
+.stamp{flex:0 0 2.15in;border:1.5px solid rgba(244,246,243,.85);padding:10px 12px 9px;align-self:flex-start;}
+.stamp .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.22em;color:#A6C2DA;margin-bottom:4px;}
+.stamp .verdict{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.08;}
+.stamp .scope{font-size:8.6px;color:#C7D2DC;margin-top:4px;line-height:1.35;}
+.gauges{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:center;}
+.scale-row{display:flex;align-items:center;gap:11px;}
+.scale-name{flex:0 0 2in;font-size:8.6px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#E7EDE8;white-space:nowrap;}
+.scale-name small{font-family:var(--mono);font-size:7px;color:#A6C2DA;font-weight:400;}
+.scale{flex:1;position:relative;height:12px;border:1px solid rgba(244,246,243,.45);}
+.scale .ticks{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),rgba(244,246,243,.3) calc(10% - 1px),rgba(244,246,243,.3) 10%);}
+.scale .fill{position:absolute;top:2px;bottom:2px;left:2px;}
+.fill.mix{background:var(--mix);}.fill.neg{background:var(--neg);}.fill.pos{background:var(--pos);}
+.scale-val{flex:0 0 .56in;font-family:var(--mono);font-weight:600;font-size:11.5px;text-align:right;}
+.scale-val small{font-size:7.5px;color:#A6C2DA;font-weight:400;}
+.chip{display:inline-block;font-family:var(--mono);font-size:7.3px;letter-spacing:.11em;padding:2px 7px;border:1px solid rgba(244,246,243,.4);color:#E7EDE8;margin-right:5px;}
+.chip.fill{background:var(--brand);border-color:var(--brand);}
+.blocks{display:flex;flex-wrap:wrap;gap:11px;margin-top:11px;}
+.blocks>div{flex:1 1 46%;border:1px solid var(--line);padding:9px 12px;background:var(--paper);}
+.blocks .h-block{color:var(--brand-deep);margin-bottom:3px;font-size:8.2px;}
+.blocks p{font-size:9.2px;line-height:1.48;color:var(--ink-2);}
+.strip{display:flex;gap:11px;margin-top:11px;}
+.strip>div{flex:1;background:var(--panel);border:1px solid var(--line);padding:8px 11px;}
+.strip .lbl{font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:var(--ink-3);}
+.strip .val{font-size:9.4px;font-weight:700;margin-top:2px;line-height:1.35;}
+.strip .val small{font-weight:400;color:var(--ink-2);font-size:8.6px;}
+.toc{border:1px solid var(--line);padding:11px 14px;margin-top:10px;background:var(--paper);}
+.toc ol{margin-left:16px;}
+.toc li{font-size:9.6px;line-height:1.7;color:var(--ink);}
+.toc li small{font-family:var(--mono);font-size:7.4px;color:var(--ink-3);letter-spacing:.08em;}
+.domains{display:flex;gap:12px;margin-top:9px;}
+.domain{flex:1;border-top:3px solid var(--brand);border-bottom:1px solid var(--line);padding:9px 3px 10px;}
+.domain .dn{font-family:var(--mono);font-size:7.4px;letter-spacing:.14em;color:var(--brand-deep);font-weight:600;}
+.domain h5{font-size:10.6px;font-weight:700;margin:2px 0 4px;line-height:1.3;}
+.domain p{font-size:8.9px;color:var(--ink-2);line-height:1.45;margin-bottom:5px;}
+.domain .meta{font-family:var(--mono);font-size:7.3px;letter-spacing:.06em;color:var(--ink-2);line-height:1.6;}
+.domain .meta b{color:var(--brand-deep);font-weight:600;}
+.pe{border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--panel);padding:10px 14px;margin-top:9px;}
+.pe .h-block{color:var(--brand-deep);margin-bottom:4px;}
+.pe p{font-size:9.6px;line-height:1.52;color:var(--ink);}
+.pe ul{margin:5px 0 0 15px;}
+.pe li{font-size:9.3px;line-height:1.5;color:var(--ink);}
+.topic{border-left:3px solid var(--brand);padding:7px 0 7px 12px;margin-top:10px;}
+.topic h5{font-size:10.4px;font-weight:700;}
+.topic p{font-size:9.2px;color:var(--ink-2);line-height:1.48;margin-top:2px;}
+.topic .qq{margin-top:4px;font-size:9.2px;color:var(--ink);line-height:1.5;}
+.topic .gate{font-family:var(--mono);font-size:7.3px;letter-spacing:.1em;color:var(--brand-deep);margin-top:3px;display:block;}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;}
+table.t th{font-family:var(--mono);font-size:7.4px;letter-spacing:.13em;color:var(--ink-3);font-weight:500;text-align:left;padding:0 8px 5px 0;border-bottom:1.5px solid var(--ink);}
+table.t td{padding:6.5px 8px 6.5px 0;border-bottom:1px solid var(--line);vertical-align:middle;font-size:9px;line-height:1.4;color:var(--ink-2);}
+td.code{font-family:var(--mono);font-weight:600;color:var(--brand-deep);width:.46in;font-size:9.6px;}
+td.iname{font-weight:600;color:var(--ink);width:1.32in;font-size:9.2px;line-height:1.25;}
+td.iscale{width:1.28in;}
+td.iscale .scale{height:10px;border-color:var(--line);}
+td.iscale .ticks{background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%);}
+td.num{font-family:var(--mono);font-weight:600;font-size:11px;width:.36in;text-align:right;color:var(--ink);}
+td.confcell{width:.56in;text-align:center;}
+.conf-tag{font-family:var(--mono);font-size:7.2px;letter-spacing:.07em;padding:2px 5px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;}
+.conf-tag.L{color:var(--ink-3);border-style:dashed;}
+.imp{margin-top:9px;}
+.imp h5{font-size:10.4px;font-weight:700;margin-top:10px;}
+.imp h5 span{font-family:var(--mono);font-size:8px;color:var(--brand-deep);letter-spacing:.1em;}
+.imp p{font-size:9.5px;color:var(--ink-2);line-height:1.5;margin-top:2px;}
+.combo{margin-top:12px;background:var(--brand-tint);border:1px solid #B9D1E5;padding:10px 13px;font-size:9.4px;color:var(--brand-deep);line-height:1.5;}
+.combo b{font-family:var(--mono);font-size:7.6px;letter-spacing:.16em;display:block;margin-bottom:2px;}
+.lev{display:flex;gap:11px;margin-top:9px;}
+.lev>div{flex:1;border:1px solid var(--line);background:var(--panel);padding:8px 11px;}
+.lev .n{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--brand);}
+.lev p{font-size:8.9px;color:var(--ink-2);line-height:1.42;margin-top:2px;}
+.bucket{display:flex;gap:11px;margin-top:9px;}
+.bucket>div{flex:1;border-top:3px solid var(--brand);padding:7px 2px;}
+.bucket .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.13em;color:var(--brand-deep);font-weight:600;}
+.bucket p{font-size:8.8px;color:var(--ink-2);line-height:1.42;margin-top:3px;}
+.chain{display:flex;align-items:center;gap:8px;margin-top:11px;background:var(--ink);padding:11px 14px;}
+.chain span{font-family:var(--mono);font-size:8.2px;letter-spacing:.08em;color:#F4F6F3;border:1px solid rgba(244,246,243,.45);padding:4px 9px;white-space:nowrap;}
+.chain i{color:#A6C2DA;font-style:normal;font-size:11px;}
+.cult{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.cult>div{flex:1 1 46%;border:1px solid var(--line);padding:10px 13px;}
+.cult .n{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--brand);}
+.cult h5{font-size:10.6px;font-weight:700;margin:2px 0 4px;}
+.cult p{font-size:9.2px;color:var(--ink-2);line-height:1.48;}
+.ladder{margin-top:9px;}
+.rung{display:flex;gap:13px;border-bottom:1px solid var(--line);padding:9px 0;}
+.rung .n{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--brand);flex:0 0 .3in;}
+.rung h5{font-size:10.6px;font-weight:700;}
+.rung p{font-size:9.2px;color:var(--ink-2);line-height:1.48;margin-top:2px;}
+.close{display:flex;border:1.5px solid var(--ink);margin-top:11px;}
+.close .label{flex:0 0 1.95in;background:var(--ink);color:#F4F6F3;padding:12px 14px;}
+.close .label .lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.2em;color:#A6C2DA;margin-bottom:4px;}
+.close .label .verdict{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.1;}
+.close .body{flex:1;padding:10px 14px;}
+.close .body p{font-size:9.3px;line-height:1.5;color:var(--ink-2);}
+.close .body b{color:var(--ink);}
+.note{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--panel);padding:9px 13px;font-size:9px;color:var(--ink-2);line-height:1.5;}
+.note b{color:var(--ink);font-family:var(--mono);font-size:7.6px;letter-spacing:.16em;display:block;margin-bottom:2px;}
+.method{margin-top:10px;font-size:8.2px;color:var(--ink-3);line-height:1.5;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 · DECISION VIEW -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">CONFIDENTIAL · TIER A PUBLIC-SIGNAL PROXY</div>
+  </header>
+
+  <div style="margin-top:13px;">
+    <div class="eyebrow">Execution Risk Assessment · {{lens_label_upper}}</div>
+    <h1 class="h-entity">{{entity_input_name}}</h1>
+    <div class="h-sub">Canonical: {{entity_canonical}} · {{hq_country}} · {{report_date}} · Weights: {{weights_provenance}} · Newest source {{newest}} ({{s60}} ≤60d · {{s180}} ≤180d)</div>
+  </div>
+
+  <div class="decision">
+    <div class="stamp">
+      <div class="lbl">RECOMMENDATION</div>
+      <div class="verdict">{{recommendation}}</div>
+      <div class="scope">{{verdict_qualifier}}</div>
+    </div>
+    <div class="gauges">
+      <div class="scale-row">
+        <div class="scale-name">Composite Execution Risk <small>WEIGHTS: {{weights_provenance}}</small></div>
+        <div class="scale"><div class="ticks"></div><div class="fill {{composite_fill}}" style="width:{{composite_pct}}%;"></div></div>
+        <div class="scale-val">{{composite}}<small>/10</small></div>
+      </div>
+      <div style="margin-top:1px;">
+        <span class="chip fill">CONFIDENCE · {{confidence_upper}}</span><span class="chip">IDENTITY · {{identity_upper}}</span><span class="chip">{{jv_line}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blocks">
+    <div><div class="h-block">1 · Why this relationship can work</div><p>{{{why_html}}}</p></div>
+    <div><div class="h-block">2 · What could break the case</div><p>{{{breaks_html}}}</p></div>
+    <div><div class="h-block">3 · What must be proven before commitment</div><p>{{{prove_html}}}</p></div>
+    <div><div class="h-block">4 · Initial operating / governance agenda</div><p>{{{agenda_html}}}</p></div>
+  </div>
+
+  <div class="strip">
+    <div><div class="lbl">MOST MATERIAL RISKS</div><div class="val">{{material_risks}}</div></div>
+    <div><div class="lbl">SUPPORTING UPSIDE</div><div class="val">{{supporting_upside}}</div></div>
+    <div><div class="lbl">TOP 3 FAILURE MODES</div><div class="val">{{failure_modes}}</div></div>
+    <div><div class="lbl">CRITICAL GATES</div><div class="val">{{critical_gates}}</div></div>
+  </div>
+
+  <p style="font-size:8.8px;color:var(--ink-2);margin-top:9px;line-height:1.45;"><b>Confidence / recency:</b> {{{conf_recency_html}}}</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 1 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 2 · TOC + DECISION DOMAINS -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head"><h2 class="h-section">Contents</h2></div>
+  <div class="toc">
+    <ol>
+      <li>Executive Summary <small>— PAGE 1</small></li>
+      <li>Decision Domains Synthesis <small>— PAGE 2</small></li>
+      <li>Plain-English Narrative &amp; Discussion Brief <small>— PAGE 3</small></li>
+      <li>IIQ Index Framework (Tier A proxy mode) <small>— PAGE 4</small></li>
+      <li>Entity Profile and Relevance <small>— PAGE 4</small></li>
+      <li>Scorecard and Commentary <small>— PAGES 5–6</small></li>
+      <li>Red Flags, Gating Conditions, and Risk Mitigations <small>— PAGES 7–8</small></li>
+      <li>Culture as Execution Capability &amp; Risks <small>— PAGE 9</small></li>
+      <li>Engagement Options by Relationship Type · Final Decision Close <small>— PAGE 10</small></li>
+      <li>Tier B Validation Plan <small>— PAGE 10</small></li>
+      <li>Appendix — Technical Appendix &amp; Traceability Pack <small>— SEPARATE ARTIFACT</small></li>
+    </ol>
+  </div>
+
+  <div class="section-head">
+    <h2 class="h-section">Decision Domains Synthesis</h2>
+    <div class="legend">THE THREE DOMAINS STRUCTURING THIS DECISION</div>
+  </div>
+  <div class="domains">
+    {{#each domains}}
+    <div class="domain">
+      <span class="dn">DOMAIN {{id}}</span>
+      <h5>{{title}}</h5>
+      <p>{{{synthesis_html}}}</p>
+      <div class="meta"><b>INDICES</b> {{indices}}<br><b>IF UNMANAGED</b> {{unmanaged}}<br><b>GATES</b> {{gates}}<br><b>EVIDENCE GAP</b> {{evidence_gap}}</div>
+    </div>
+    {{/each}}
+  </div>
+
+  <p class="body" style="margin-top:11px;">These three domains are the analytical spine of this report. Every scorecard implication, red flag, gate, and engagement option that follows maps back to one of them — the reader never needs to infer cross-index meaning unaided.</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 2 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 3 · PLAIN-ENGLISH + DISCUSSION BRIEF -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Plain-English Narrative</h2>
+    <div class="legend">JARGON-MINIMIZED · RENDERED VERBATIM FROM FOUNDATION PACK</div>
+  </div>
+  <div class="pe"><div class="h-block">What we think is happening</div><p>{{{pe_happening_html}}}</p></div>
+  <div class="pe"><div class="h-block">Why it matters under this relationship</div><p>{{{pe_why_html}}}</p></div>
+  <div class="pe">
+    <div class="h-block">If we are wrong, the downside looks like</div>
+    <ul>
+      {{#each pe_downside}}<li>{{{html}}}</li>{{/each}}
+    </ul>
+  </div>
+
+  <div class="section-head">
+    <h2 class="h-section">Discussion Brief — CEO / Board (Draft)</h2>
+    <div class="legend">NON-CONFRONTATIONAL · CURIOUS · DRAWN FROM FOUNDATION PACK</div>
+  </div>
+  <p style="font-size:8.9px;color:var(--ink-2);"><b>Tone guidance:</b> {{tone_guidance}}</p>
+
+  {{#each topics}}
+  <div class="topic">
+    <h5>Topic {{n}} · {{title}}</h5>
+    <p>{{{understand_html}}} {{{observed_html}}}</p>
+    <p class="qq">Ask: {{questions}}</p>
+    <span class="gate">STRONG ANSWER ADVANCES → {{strong}} · WEAK ANSWER REDUCES CONFIDENCE → {{weak}}</span>
+  </div>
+  {{/each}}
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 3 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 4 · FRAMEWORK + ENTITY PROFILE -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">IIQ Index Framework (Tier A Proxy Mode)</h2>
+    <div class="legend">NINE CANONICAL INDICES · RISK 0–10 · HIGHER = MORE RISK</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>INDEX</th><th>WHAT IT MEASURES (PLAIN ENGLISH)</th></tr>
+    <tr><td class="code">SMI</td><td class="iname">Structural Mood Index</td><td>Whether the organization's shared posture supports or resists the work it has taken on.</td></tr>
+    <tr><td class="code">CPI</td><td class="iname">Conveying Practices Index</td><td>How reliably commitments and information travel across the organization.</td></tr>
+    <tr><td class="code">NHI</td><td class="iname">Network Health Index</td><td>Strength and resilience of customer, partner, and internal network relationships.</td></tr>
+    <tr><td class="code">PFC</td><td class="iname">Political Friction Cost</td><td>Where internal friction slows action, distorts information, or creates resistance.</td></tr>
+    <tr><td class="code">CMR</td><td class="iname">Change Readiness Index</td><td>Capacity to absorb structural change without losing operating discipline.</td></tr>
+    <tr><td class="code">LC</td><td class="iname">Leadership Cohesion</td><td>Whether leaders hold alignment and accountability under pressure.</td></tr>
+    <tr><td class="code">T&amp;A</td><td class="iname">Trust &amp; Accountability</td><td>Whether ownership of outcomes is carried, surfaced honestly, and remediated quickly.</td></tr>
+    <tr><td class="code">IC</td><td class="iname">Innovation Capacity</td><td>Ability to coordinate and modernize across functions, products, and platforms.</td></tr>
+    <tr><td class="code">DVI</td><td class="iname">Decision Velocity Index</td><td>How quickly decisions get made and acted on at the speed the plan requires.</td></tr>
+  </table>
+  <p style="font-size:8.9px;color:var(--ink-2);margin-top:8px;line-height:1.5;">The framework supports the decision judgment; it does not replace diligence. <b>Tier A boundary:</b> scores are proxies from external signals. They do not confirm internal control quality, board reporting, or program execution discipline.</p>
+
+  <div class="section-head"><h2 class="h-section">Entity Profile and Relevance</h2></div>
+  <p class="body">{{{entity_profile_html}}}</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 4 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 5 · SCORECARD -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Scorecard and Commentary</h2>
+    <div class="legend">ALL NINE INDICES ALWAYS SHOWN<br>RISK 0–10 · HIGHER = MORE RISK</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>INDEX</th><th>RISK SCALE</th><th style="text-align:right;">RISK</th><th style="text-align:center;">CONF.</th><th>WHY IT MATTERS NOW</th><th>GATE / ACTION IMPLICATION</th></tr>
+    {{#each scorecard}}
+    <tr><td class="code">{{code}}</td><td class="iname">{{name}}</td>
+      <td class="iscale"><div class="scale"><div class="ticks"></div><div class="fill {{fill}}" style="width:{{pct}}%;"></div></div></td>
+      <td class="num">{{risk}}</td><td class="confcell"><span class="conf-tag {{conf_class}}">{{conf}}</span></td>
+      <td>{{why_now}}</td><td>{{gate_implication}}</td></tr>
+    {{/each}}
+  </table>
+  <p style="font-size:8.8px;color:var(--ink-2);margin-top:8px;line-height:1.5;"><b>Calibration:</b> {{calibration_note}}</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 5 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 6 · INDEX IMPLICATIONS -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Index Implications for the Decision</h2>
+    <div class="legend">FULL PER-INDEX TREATMENT LIVES IN THE APPENDIX</div>
+  </div>
+  <div class="imp">
+    {{#each implications}}
+    <h5><span>{{label}}</span> — {{heading}}</h5>
+    <p>{{{body_html}}}</p>
+    {{/each}}
+  </div>
+
+  <div class="combo"><b>KEY COMBINATIONS</b>{{key_combinations}}</div>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 6 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 7 · VALUE LEAKAGE + RED FLAGS -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head"><h2 class="h-section">Red Flags, Gating Conditions, and Risk Mitigations</h2></div>
+  <p class="body"><b>Value leakage summary.</b> {{{vl_summary_html}}}</p>
+
+  <div class="lev">
+    {{#each leverage}}
+    <div><span class="n">{{n}}</span><p>{{text}}</p></div>
+    {{/each}}
+  </div>
+
+  <div class="bucket">
+    <div><span class="lbl">1 · PRE-COMMIT PROOFS</span><p>{{bucket_pre}}</p></div>
+    <div><span class="lbl">2 · CONTRACTUAL PROTECTIONS</span><p>{{bucket_con}}</p></div>
+    <div><span class="lbl">3 · GO-LIVE READINESS</span><p>{{bucket_go}}</p></div>
+    <div><span class="lbl">4 · VALUE EXPANSION KPIS</span><p>{{bucket_val}}</p></div>
+  </div>
+
+  <div class="section-head"><h2 class="h-section" style="font-size:14px;">Top Red Flags and Mitigations</h2></div>
+  <table class="t">
+    <tr><th>RED FLAG</th><th>WHY IT MATTERS</th><th>MITIGATION OPTIONS</th></tr>
+    {{#each red_flags}}
+    <tr><td style="font-weight:700;color:var(--ink);">{{flag}}</td><td>{{why}}</td><td>{{mitigations}}</td></tr>
+    {{/each}}
+  </table>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 7 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 8 · GATES + FAILURE PATHWAY -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Gates G1–G6: Confirmatory Diligence Requirements</h2>
+    <div class="legend">MINIMUM EVIDENCE BEFORE COMMITMENT · FULL DETAIL IN APPENDIX</div>
+  </div>
+  <table class="t">
+    <tr><th></th><th>GATE REQUIREMENT</th><th>WHY IT MATTERS</th><th>DOMAIN</th></tr>
+    {{#each gates}}
+    <tr><td class="code">{{id}}</td><td class="iname" style="width:2in;">{{requirement}}</td><td>{{why}}</td><td style="font-family:var(--mono);font-size:7.6px;">{{domain}}</td></tr>
+    {{/each}}
+  </table>
+
+  <div class="section-head" style="margin-top:14px;"><h2 class="h-section" style="font-size:14px;">The Failure Pathway These Gates Interrupt</h2></div>
+  <div class="chain">{{{failure_chain_html}}}</div>
+  <p class="body" style="margin-top:10px;">Each gate addresses a distinct link in this chain. The failure-pathway register (FP1–FP5) in the Appendix traces each link to its evidence base.</p>
+
+  <div class="note"><b>FAILURE PATHWAYS SUMMARY · FP1–FP5</b>{{fp_summary}}.</div>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 8 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 9 · CULTURE -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">Culture as Execution Capability &amp; Risks</h2>
+    <div class="legend">OPERATING BEHAVIOR UNDER PRESSURE — NOT ABSTRACT VALUES</div>
+  </div>
+  <p class="body">{{culture_intro}}</p>
+
+  <div class="cult">
+    {{#each culture_dims}}
+    <div><span class="n">{{n}}</span><h5>{{title}}</h5><p>{{body}}</p></div>
+    {{/each}}
+  </div>
+
+  <p class="body" style="margin-top:10px;">{{culture_closing}}</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 9 of 10</b></span></footer>
+</section>
+
+<!-- PAGE 10 · ENGAGEMENT + CLOSE + TIER B -->
+<section class="page">
+  <div class="spine"><i></i><span>TIER&nbsp;A&nbsp;·&nbsp;MAIN&nbsp;DECISION&nbsp;REPORT&nbsp;·&nbsp;PUBLIC-SIGNAL&nbsp;PROXY</span></div>
+  <header class="masthead">
+    <div class="product"><b>IntegrisIQ SignalScan</b> &nbsp;<span>— MAIN DECISION REPORT</span></div>
+    <div class="mode">{{entity_name_upper}} · {{report_date_upper}}</div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="h-section">{{engagement_title}}</h2>
+    <div class="legend">STRUCTURE CALIBRATED TO EVIDENCE, NOT NARRATIVE</div>
+  </div>
+  <div class="ladder">
+    {{#each options}}
+    <div class="rung"><span class="n">{{n}}</span><div><h5>{{title}}</h5><p>{{body}}</p></div></div>
+    {{/each}}
+  </div>
+
+  <div class="section-head" style="margin-top:12px;"><h2 class="h-section" style="font-size:14px;">Final Decision Close</h2></div>
+  <div class="close">
+    <div class="label">
+      <div class="lbl">RECOMMENDATION</div>
+      <div class="verdict">{{recommendation}}</div>
+    </div>
+    <div class="body">
+      <p>{{close_plain}} <b>Conviction increases with:</b> {{close_up}} <b>Conviction reduces with:</b> {{close_down}} <b>First safe operating agenda:</b> {{close_agenda}}</p>
+    </div>
+  </div>
+
+  <div class="section-head" style="margin-top:12px;"><h2 class="h-section" style="font-size:14px;">Tier B Validation Plan</h2></div>
+  <div class="bucket">
+    {{#each tier_b}}
+    <div><span class="lbl">{{label}}</span><p>{{body}}</p></div>
+    {{/each}}
+  </div>
+
+  <p class="method">METHOD · Tier A public-signal proxy. Composite Execution Risk derives from the nine-index scorecard under the stated weights provenance; gates, failure pathways, value-leakage rows, and all source anchors trace to the Foundation Pack evidence register reproduced in the Technical Appendix &amp; Traceability Pack (separate artifact). This report supports — and does not replace — financial, legal, and operational diligence.</p>
+
+  <footer class="foot"><span>© 2026 IntegrisIQ Inc.</span><span class="sep">|</span><span>www.integrisiq.com</span><span class="sep">|</span><span>Confidential</span><span class="sep">|</span><span><b>Page 10 of 10</b></span></footer>
+</section>
+
+</body>
+</html>

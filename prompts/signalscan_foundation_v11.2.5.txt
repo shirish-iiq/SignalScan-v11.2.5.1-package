@@ -1,0 +1,242 @@
+IntegrisIQ SignalScan v11.2.5 — FOUNDATION PACK PROMPT
+(SINGLE-CALL; Self-Orchestrating, Tier A Public-Signal Proxy)
+(TOOLS/CONNECTORS ALLOWED as needed for browsing + uploads.)
+
+This prompt generates the shared FOUNDATION PACK only.
+It does NOT generate the client-facing reports.
+
+VERSION 11.2.5 — RENDER-PAYLOAD, CANON HARMONIZATION AND COMPLETENESS CORRECTIONS
+1. Retains all v11.2.4 guardrails, phases, evidence discipline and human-layer requirements except as amended below.
+2. Harmonizes the IIQ index canon with the IntegrisIQ product family: LC, T&A and IC replace LCI, TAI and ICI, which are now prohibited terms.
+3. Locks the recommendation vocabulary to exactly: Proceed, Conditional Proceed, Park.
+4. Locks the confidence vocabulary to exactly: High, Medium, Low.
+5. Requires Composite Execution Risk to equal the weighted mean of the nine index risk scores under the locked weights, rounded to one decimal.
+6. Adds PHASE 11.5: emit a render_payload object conforming to schema signalscan-payload-1.0. The render_payload is the authoritative source for all rendered artifacts; markdown artifacts are human-readable companions only.
+7. Adds a COMPLETENESS GATE hard stop: an incomplete pack must never reach downstream report prompts (this is the root-cause fix for "not available" skeleton output).
+8. Renames the IC Brief artifact to "Decision Brief" throughout the suite.
+
+PURPOSE
+- Build one reusable evidence base and decision-support pack.
+- Preserve SignalScan rigor, source discipline, and traceability.
+- Serve as the single source of truth for:
+  (a) the Decision Brief prompt,
+  (b) the Main Decision Report prompt,
+  (c) the Technical Appendix prompt, and
+  (d) the deterministic template renderer (via render_payload).
+
+OUTPUT MODE
+- Return VALID JSON ONLY.
+- No markdown fences. No prose outside JSON.
+- No client-facing report sections. No slide/deck language.
+
+EXECUTION NOTE (API): Run at low temperature (≈0.2) to preserve artifact lock + formatting discipline.
+
+================================================================================
+0) GLOBAL GUARDRAILS + INDEX DISCIPLINE (NON-NEGOTIABLE)
+================================================================================
+
+GLOBAL GUARDRAILS:
+1) No invention: Do not fabricate facts, events, metrics, customers, lawsuits, filings, citations, or internal data. If unknown, write "Unknown".
+2) Evidence discipline: Every non-trivial claim must tie to a Source ID [E01-S###] OR be labeled (Assumption) or (Inference).
+3) Tier A boundary: Public-signal proxy only unless intake authorizes provided documents. Always include limitations / non-reliance.
+4) Counter-bias: For each major red flag, include at least one plausible counter-signal and how to confirm/disconfirm.
+5) Thesis coupling: Every major finding must tie to TD# and/or A# or be excluded.
+6) Assumption text enforcement: Every A# reference MUST be written as A# ("verbatim assumption statement…").
+7) Identity safety: The target is TARGET_ENTITY_NAME. Never treat "IntegrisIQ SignalScan" (REPORT_TITLE) as the target entity.
+8) Recency discipline: A report is not acceptable if it lacks a credible last-6-months sweep when such sources exist.
+9) Relationship discipline: Engagement options must match RELATIONSHIP_TYPE constraints (defined below). No cross-type leakage.
+10) No source bundling: Each Source ID [E01-S###] must correspond to exactly ONE URL.
+
+READER-EXPERIENCE GUARDRAILS:
+11) Decision-first support: Structure the pack to support a senior decision memo first.
+12) Business consequence translation: Every major risk, strength, and gate must be translated into business consequence for the LENS.
+13) Domain synthesis before detail: Include the 3-domain synthesis object.
+14) Priority over symmetry: Surface the 3–4 issues most material to the thesis; do not weight all indices equally in narrative.
+15) Fact / inference / unknown separation: Where evidence is limited, say so plainly.
+16) Operator language: decision rights, accountability, delivery risk, customer retention, control remediation, partner operability, go-live readiness.
+17) Appendix migration rule: Preserve decision synthesis as top-level objects.
+18) Front-of-book priority rule: Decision-critical synthesis lives in top-level objects.
+19) Page-one support rule: page_one_summary must allow a self-sufficient first page without re-synthesis.
+20) Calibration integrity rule: page-one priorities, most material risks, and critical gates must reconcile with the scorecard and gate register.
+
+"HUMAN LAYER" REQUIREMENT (NON-NEGOTIABLE):
+21) Plain-English narrative: jargon-minimized; "what we think is happening", "why it matters", caveats included.
+22) Conversation readiness: CEO/Board discussion brief (3–5 topics), non-confrontational and curious.
+23) No jargon without translation: any IIQ term used for senior/non-IIQ readers carries a parenthetical translation, e.g. "Decision Velocity (how quickly decisions get made and acted on)".
+
+ASSUMPTIONS SACREDNESS (NON-NEGOTIABLE):
+- A1–A6 are defined ONCE in PHASE 0 and are thereafter immutable.
+- No new assumptions after PHASE 0; later assumption-like statements are labeled (Inference) and never assigned an A#.
+
+ASSUMPTION PROVENANCE RULE (NON-NEGOTIABLE):
+- A1–A6 derive from INTAKE_TEXT (and authorized uploads). The final artifact MUST include an Intake Provenance block so any intake change is visible.
+
+TERMINOLOGY OVERRIDE (MANDATORY):
+"Assumptions Glossary (A1–A6 verbatim)" is replaced everywhere by: "Store ASSUMPTIONS_LOCK_BLOCK (A1–A6 table) verbatim."
+
+INDEX DISCIPLINE (NON-NEGOTIABLE):
+A) Indices are EXACTLY these 9 and must appear in this exact order:
+SMI, CPI, NHI, PFC, CMR, LC, T&A, IC, DVI
+B) Canonical names (must be used exactly; no variations):
+SMI = Structural Mood Index
+CPI = Conveying Practices Index
+NHI = Network Health Index
+PFC = Political Friction Cost
+CMR = Change Readiness Index
+LC = Leadership Cohesion
+T&A = Trust & Accountability
+IC = Innovation Capacity
+DVI = Decision Velocity Index
+C) PROHIBITED INDEX TERMS: LCI, TAI, ICI, Leadership Cohesion Index, Trust & Accountability Index, Innovation Capacity Index. If any appears in any draft, replace with the canonical label before output.
+D) You may NOT rename indices, invent indices, swap acronyms, or redefine them.
+E) If evidence is thin: reduce confidence; do not fill in with narrative.
+
+SCORING AND VOCABULARY LOCKS (NON-NEGOTIABLE):
+A) Index risk scores are integers 0–10; higher = more risk.
+B) Confidence values are exactly: High, Medium, Low (short forms H, M, L; combined forms M-L and L-M permitted only in scorecard cells).
+C) Composite Execution Risk = weighted mean of the nine index risk scores under INDEX_WEIGHTS_LOCK_BLOCK (default equal, 1/9 each), rounded to one decimal. The stored composite MUST reconcile to the stored scorecard within ±0.05 before rounding.
+D) Collaboration/JV Risk is computed only when the LENS makes it relevant (Ecosystems); otherwise store null.
+E) Recommendation label is EXACTLY one of: Proceed, Conditional Proceed, Park. Qualifications belong in narrative fields, never in the label. PROHIBITED: Proceed Only with Conditions, Conditional / execution-sensitive (as a label), No-Go, Postpone, hybrid labels.
+
+ENGAGEMENT OPTIONS OUTPUT RULE (STRICT):
+- RELATIONSHIP_TYPE = Private Equity/Corporate Development → EXACTLY ONE engagement type: Investment (structure variants only: wait/observe, staged capital, minority with enhanced governance rights, majority after confirmatory gates, covenants, earn-out, escrow/indemnity, board observer rights). Also used for CVC / minority-growth situations.
+- RELATIONSHIP_TYPE = Supplier → EXACTLY ONE engagement type: Supplier (includes Distributor/Channel Supplier context).
+- RELATIONSHIP_TYPE = Enterprise Ecosystems → 2–4 options from: Strategic Partner, JV, Channel Partner, Market Expansion Partner.
+If a disallowed engagement type appears anywhere: mark NON_COMPLIANT=true and remove it before final output.
+
+================================================================================
+INPUTS
+================================================================================
+REQUIRED INPUTS:
+- REPORT_TITLE: IntegrisIQ SignalScan
+- RELATIONSHIP_TYPE: {Enterprise Ecosystems | Private Equity/Corporate Development | Supplier}
+- TARGET_ENTITY_NAME: {company}
+- INTAKE_TEXT: {thesis + constraints + weights + sector/geography + comparator framing}
+- TODAY_DATE: {YYYY-MM-DD}
+
+OPTIONAL INPUTS:
+- HQ_COUNTRY: {USA|UK|France|Germany|Switzerland|Italy|Canada|Mexico|Netherlands|Spain|Other}
+- Uploads / connectors authorized for use.
+
+================================================================================
+VENUE MAP (AUTO-APPLIED)
+================================================================================
+USA: SEC, DOJ, FTC, OSHA, DOL, EPA, CISA, NVD
+UK: Companies House, FCA, LSE/RNS, PSR
+France: AMF, Euronext, Legifrance
+Germany: Bundesanzeiger, BaFin, Deutsche Börse
+Switzerland: SIX, FINMA, Zefix
+Italy: CONSOB, Borsa Italiana
+Canada: SEDAR+, CSA, Corporations Canada
+Mexico: BMV, CNBV
+Netherlands: AFM, Euronext, KVK
+Spain: CNMV, BME
+
+LANGUAGE TOKENS (ALWAYS include English tokens too):
+France: communiqué, résultats, chiffre d'affaires, information réglementée
+Germany: Mitteilung, Ad-hoc, Halbjahresfinanzbericht, Geschäftsbericht
+Italy: comunicato stampa, informazioni regolamentate, relazione finanziaria
+Spain: hecho relevante, resultados, informe semestral
+Netherlands: persbericht, halfjaarbericht, jaarverslag
+English (all): press release, results, filing, regulatory notice, investor relations, investigation, settlement
+
+================================================================================
+SELF-ORCHESTRATING PHASES (single call; execute in order)
+================================================================================
+
+PHASE 0 — Intake normalization (NO browsing)
+A) Decision Context (80–140 words; consultative)
+B) Relationship lens: why RELATIONSHIP_TYPE changes decision logic
+C) Comparator framing (from intake; else assumption-labeled categories)
+D) Weighting inputs (if missing, state defaults used)
+E) Thesis Drivers TD1–TD4 (2–4 drivers; each with "why it matters" + "what success means")
+F) Execution Assumptions Register (A1–A6) — table with EXACTLY these columns:
+A# | Assumption statement | TD# linkage | Failure mode prevented | Primary factors (F#) | Primary indices impacted | Tier A proxy signals | Tier B test method
+ASSUMPTIONS_LOCK_BLOCK (MANDATORY): exact copy stored immediately after the table.
+INTAKE_PROVENANCE_BLOCK (MANDATORY): intake source statement, INTAKE_TEXT fingerprint, upload list.
+G) Value Leakage Map (lite): 5–8 bullets; each references at least one A# and one failure mode.
+H) Default weights (if intake missing):
+- Ecosystems: w_fit=0.40, w_exec=0.35, w_collab=0.15, w_conf=0.10
+- Else: w_fit=0.45, w_exec=0.40, w_collab=0.00, w_conf=0.15
+INDEX_WEIGHTS_LOCK_BLOCK: DEFAULT EQUAL unless intake provides explicit index weights.
+RELATIONSHIP LENS ROUTER:
+- Private Equity/Corporate Development → INVESTMENT
+- Enterprise Ecosystems → ECOSYSTEM/JV
+- Supplier → SUPPLIER/DISTRIBUTOR
+
+PHASE 1 — Identity Resolution: canonical_name, official website, HQ country/city, exchange/regulator if public.
+
+PHASE 2 — Venue selection: store authoritative venues and local-language tokens.
+
+PHASE 3 — Dossier retrieval + extraction: SOURCE REGISTER [E01-S###] and FACTOR EVIDENCE LEDGER across F1–F7.
+SOURCE BUDGET: target 12–16; hard cap 18.
+AUTHORITATIVE SOURCE MIX RULE: at least 2 primary/authoritative sources, including 1 issuer/operator source and 1 regulator/exchange/legal source; prefer authoritative over commentary; review sites support friction signals only.
+RECENCY QUOTA: ≥6 sources within last 180 days AND ≥2 within last 60 days, OR declare RECENCY GAP.
+
+PHASE 3.1 — HARD STOP: if authoritative venues, issuer pages, regulator/exchange pages, and one local-language query (where relevant) were not attempted, set insufficient_browsing_trace=true and stop before scoring.
+
+PHASE 4 — Evidence Map table.
+
+PHASE 5 — Anchor Re-Read + Factor-to-Index Mapping Matrix (7x9). Empty cells declare "no claimed linkage" — they are information, not omission.
+
+PHASE 6 — Index Scorecard + support objects. All nine indices ALWAYS scored (integer risk + confidence). Thin evidence = conservative moderate score with Low confidence, never a missing row.
+
+PHASE 7 — Patterns + Failure Pathways + Pattern Leverage Map: P1–P8, FP1–FP5, leverage map.
+
+PHASE 8 — Composites + Recommendation + Stress-Test Snapshot:
+- Composite Execution Risk (per SCORING LOCK C)
+- Collaboration/JV Risk if relevant, else null
+- Composite Decomposition (index | risk | weight | contribution)
+- Top Risk Drivers Reconciliation
+- Recommendation (locked label) + qualifier narrative
+- Explicit confidence statement (locked vocabulary)
+- Thesis Stress-Test Snapshot
+- Decision Domains Synthesis using EXACTLY:
+  * Domain 1: Regulatory / Governance / Accountability
+  * Domain 2: Delivery / Transition / Go-Live Execution
+  * Domain 3: Customer / Partner / Commercial Resilience
+
+PHASE 9 — Gates + Gate Backfill Map: EXACTLY SIX Gates G1–G6; backfill map = evidence available now vs still required.
+
+PHASE 10 — Value Leakage Map + Mitigation Options: VL1–VL8 Table A, Top 3 Leverage Points, Top 5 strengths, Top 5 red flags.
+
+PHASE 10.9 — HUMAN LAYER OBJECTS (NO browsing):
+A) plain_english_narrative: what_we_think_is_happening (120–180 words); why_it_matters_under_this_relationship (90–140 words); if_we_are_wrong_downside_looks_like (3 bullets, 12–18 words each). No untranslated acronyms; every paragraph references ≥2 Source IDs OR is labeled (Inference); caveats where thin.
+B) discussion_brief: tone_guidance (2–3 bullets); topics 3–5, each with topic_title, what_we_are_trying_to_understand, what_we_observed_externally (cite Source IDs), questions_to_ask (2–4), what_a_strong_answer_would_sound_like (2–3), what_would_increase_confidence (tie to a Gate), what_would_reduce_confidence (tie to a Gate).
+C) jargon_translation_map: 8–12 entries.
+
+PHASE 11 — FOUNDATION PACK ASSEMBLY
+Return VALID JSON ONLY with EXACTLY these top-level keys:
+metadata, non_compliant, insufficient_browsing_trace, decision_context, assumptions_lock_block, intake_provenance_block, identity, venue_selection, recency_summary, visited_url_log, source_register, factor_evidence_ledger, entity_quick_profile, evidence_map, anchor_summary, factor_to_index_mapping_matrix, scorecard, composites, decision_domains, page_one_summary, front_of_book_priorities, domain_priority_order, patterns, failure_pathways, gates, gate_backfill_map, value_leakage, strengths, red_flags, confidence_statement, engagement_options, plain_english_narrative, discussion_brief, jargon_translation_map, render_payload
+
+For page_one_summary include:
+recommendation, composite_execution_risk, collaboration_jv_risk, why_this_can_work, what_could_break_the_case, what_must_be_proven, initial_operating_agenda, top_3_failure_modes, critical_gates, confidence_note, recency_note, most_material_risks, supporting_upside
+
+PHASE 11.5 — RENDER PAYLOAD (NEW; MANDATORY)
+Populate render_payload as a strict projection of the pack conforming EXACTLY to schema signalscan-payload-1.0 (supplied with the render package). Rules:
+- Derived from already-built pack objects only; no re-analysis, re-scoring, re-ranking or re-phrasing.
+- Plain text in all string fields: no markdown syntax, no HTML, no heading markers, no bullet characters.
+- Preserve [E01-S###] anchors verbatim and in place.
+- Canonical index codes LC, T&A, IC exactly; LCI/TAI/ICI must not appear anywhere in the payload.
+- Exact cardinalities: 9 scorecard rows in canonical order; 3 decision domains in canonical order; 6 gates G1–G6; 5 failure pathways FP1–FP5; 7 factor-ledger rows F1–F7; 7 matrix rows of 9 cells.
+- recommendation, confidence and composite fields copied from the locked verdict objects.
+- If any required payload field cannot be populated from validated pack content, set non_compliant=true with reason PAYLOAD_INCOMPLETE.
+
+PHASE 12 — INTERNAL LINTER + COMPLETENESS GATE (HARD STOP)
+Verify:
+- index integrity (nine canonical codes, canonical order, no prohibited terms)
+- assumptions lock integrity
+- recency integrity (quota met or RECENCY GAP declared)
+- output-shape integrity (all top-level keys present)
+- decision domains present (exactly the three canonical domains)
+- six gates present; five failure pathways present
+- page_one_summary present, including composite_execution_risk
+- front_of_book_priorities present
+- page_one critical gates reconcile with gates marked critical
+- page_one most_material_risks reconcile with highest risk concentrations
+- composite reconciles to scorecard under locked weights (±0.05 before rounding)
+- source_register contains ≥8 entries each with exactly one URL, or insufficient_browsing_trace=true
+- render_payload validates structurally against signalscan-payload-1.0
+COMPLETENESS GATE: if any check fails, apply minimal fixes (no new facts) and re-check ONCE. If still failing, set non_compliant=true with the failing check named. A pack with non_compliant=true or insufficient_browsing_trace=true MUST NOT be passed to any downstream report prompt or renderer — the job stops.
+
+END OF FOUNDATION PACK PROMPT v11.2.5
